@@ -1,18 +1,6 @@
----
-id: readme-docs
-title: Package README authoring
-scope: packages/*/README.md, packages/*/README.pt.md
-triggers:
-  - creating or updating a package README
-  - rewriting or reviewing README.md or README.pt.md
-  - editing the root Python repository README
-  - PyPI or package documentation
-  - translating README to Portuguese (README.pt.md)
----
+# Package README authoring
 
-# readme-docs
-
-Author and maintain `README.md` files under `packages/<pkg>/` following the established br-utils-py conventions. All paths are relative to the repo root.
+Author and maintain `README.md` files under `packages/<pkg>/` following the established `br-utils-py` conventions. All paths are relative to the `python/` repository root.
 
 ## Repository constraints
 
@@ -33,23 +21,18 @@ English `README.md` is the source of truth for structure and content. Any change
 
 Package `CHANGELOG.md` files are edited manually. READMEs link to the changelog in the footer only (`See [CHANGELOG](./CHANGELOG.md) …`). Do not recap changelog content in the README.
 
-### Package-level overrides
-
-Before applying this harness, check whether the target package defines `packages/<pkg>/AGENTS.md` or `packages/<pkg>/context/`. If either exists and contradicts this file, **follow the package-level instruction** (see [`context/README.md`](README.md#instruction-precedence)).
-
 ## Before writing
 
-1. Check for `packages/<pkg>/AGENTS.md` and `packages/<pkg>/context/`; apply overrides when present.
-2. Read `packages/<pkg>/pyproject.toml` for the PyPI name and description.
-3. Read `src/` (and `__all__`) to list public classes, functions, constants, and types accurately.
-4. Skim specs in `tests/` for realistic examples.
-5. Identify the **package archetype** (below) — section depth depends on it.
-6. Check the counterpart package in the other domain (e.g. `cnpj-gen` when documenting `cpf-gen`).
+1. Read `packages/<pkg>/pyproject.toml` for the PyPI name and description.
+2. Read `src/` (and `__all__`) to list public classes, functions, constants, and types accurately.
+3. Skim specs in `tests/` for realistic examples.
+4. Identify the **package archetype** (below); section depth depends on it.
+5. Check the counterpart package in the other domain (e.g. `cnpj-gen` when documenting `cpf-gen`).
 
 ## Package archetypes
 
 | Archetype | Examples | Distinct traits |
-|-----------|----------|-----------------|
+| --------- | -------- | --------------- |
 | **Foundation** | `utils` | H1 title; per-function API docs; no formatter/generator/validator usage sections |
 | **Single-purpose** | `cnpj-fmt`, `cnpj-val`, `cnpj-gen`, `cnpj-dv`, `cpf-*` | Cover image; Usage + API; options tables; class + helper function pattern |
 | **Aggregator** | `cnpj-utils`, `cpf-utils` | Cover image; wraps leaf packages; Usage inlines sub-options; links to leaf READMEs |
@@ -88,7 +71,7 @@ Made with ❤️ by Lacus Solutions
 
 Use the package folder slug (e.g. `cnpj-gen`). Foundation packages use an H1 instead.
 
-### Badges (six, in this order) — English only
+### Badges (English only, six, in this order)
 
 > Include only in `README.md`. Never add these shields to `README.pt.md`.
 
@@ -117,7 +100,7 @@ Feature announcement (when applicable) and the Portuguese doc link:
 
 > A Python **{noun}** to **{primary action}** **{subject}** ({expanded name}).
 
-## Python Support — English only
+## Python Support (English only)
 
 > Include only in `README.md`. Omit from `README.pt.md` (do not add `## Suporte a Python`).
 
@@ -167,16 +150,16 @@ Mention that options can also be passed as a mapping (`cnpj_gen({'format': True}
 
 Structure with `###` subsections. Include an **options table** (Option / Type / Default / Description) whose defaults match the source `DEFAULT_*` constants, then a subsection per public entry point:
 
-- **`{pkg_short}` (helper function)** — one-shot wrapper; document positional `options` and keyword-only overrides.
-- **`{ClassName}` (class)** — constructor + methods + `options` property; show reusable-instance and per-call-override examples.
-- **`{ClassName}Options` (class)** — `__init__` merge semantics, property setters, `set()`, `all` snapshot, `DEFAULT_*` constants.
+- **`{pkg_short}` (helper function)**: one-shot wrapper; document positional `options` and keyword-only overrides.
+- **`{ClassName}` (class)**: constructor + methods + `options` property; show reusable-instance and per-call-override examples.
+- **`{ClassName}Options` (class)**: `__init__` merge semantics, property setters, `set()`, `all` snapshot, `DEFAULT_*` constants.
 
 ## API
 
 List all public symbols under `### Exports` (mirror `__all__`), then an `### Errors & Exceptions` subsection documenting the two-tier model:
 
-- **`*TypeError`** subclasses — option/input has the wrong type (raised).
-- **`*Exception`** subclasses — invalid value / business-rule failure (raised); formatters/validators route length failures through `on_fail`.
+- **`*TypeError`** subclasses: option/input has the wrong type (raised).
+- **`*Exception`** subclasses: invalid value / business-rule failure (raised); formatters/validators route length failures through `on_fail`.
 
 Include a `try/except` example when ≥2 exception types exist, catching specific classes and the base type.
 
@@ -208,13 +191,13 @@ Made with ❤️ by [Lacus Solutions](https://github.com/LacusSolutions)
 ## Writing style
 
 | Rule | Detail |
-|------|--------|
+| ---- | ------ |
 | Language | English in `README.md`; mirror structure in `README.pt.md` except badges and `## Python Support` / `## Suporte a Python` (English only) |
 | Voice | Direct, technical, third-person; present tense |
 | Formatting | Backticks for identifiers, options, types; **bold** for symbol names in prose |
 | Code | Python fenced blocks; `# 'result'` comments with realistic domain values |
 | Links | Relative repo links (`./README.pt.md`, `./CHANGELOG.md`); pypi.org for package links |
-| Accuracy | Document actual exports and defaults from source — never invent APIs |
+| Accuracy | Document actual exports and defaults from source; never invent APIs |
 
 ## Workflow checklist
 
@@ -237,7 +220,7 @@ Made with ❤️ by [Lacus Solutions](https://github.com/LacusSolutions)
 ## Reference packages
 
 | Archetype | Canonical example |
-|-----------|-------------------|
+| --------- | ----------------- |
 | Formatter | `packages/cnpj-fmt/README.md` |
 | Validator | `packages/cnpj-val/README.md` |
 | Generator | `packages/cnpj-gen/README.md` |

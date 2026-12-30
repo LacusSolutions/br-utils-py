@@ -66,7 +66,7 @@ from br_utils.cnpj import (
 )
 ```
 
-Os helpers funcionais (`cpf_fmt`, `cnpj_fmt` e símbolos relacionados) **não** são reexportados na raiz do pacote — importe-os de `br_utils.cpf` ou `br_utils.cnpj`.
+Os helpers funcionais (`cpf_fmt`, `cnpj_fmt` e símbolos relacionados) **não** são reexportados na raiz do pacote; importe-os de `br_utils.cpf` ou `br_utils.cnpj`.
 
 ## Início rápido
 
@@ -120,10 +120,10 @@ cnpj_val(cnpj)   # True
 
 Você pode trabalhar de quatro formas equivalentes:
 
-1. **`br_utils`** — singleton pré-construído de `BrUtils` com padrões compartilhados entre os domínios CPF e CNPJ.
-2. **`BrUtils`** — crie sua própria instância com configurações padrão customizadas de CPF e CNPJ.
-3. **Agregadores de domínio** — `CpfUtils` e `CnpjUtils` diretamente (as mesmas classes usadas internamente por `BrUtils`).
-4. **Classes componentes e helpers funcionais** — `CpfFormatter`, `CnpjGenerator`, `cpf_fmt()`, `cnpj_gen()` e símbolos relacionados.
+1. **`br_utils`**: singleton pré-construído de `BrUtils` com padrões compartilhados entre os domínios CPF e CNPJ.
+2. **`BrUtils`**: crie sua própria instância com configurações padrão customizadas de CPF e CNPJ.
+3. **Agregadores de domínio**: `CpfUtils` e `CnpjUtils` diretamente (as mesmas classes usadas internamente por `BrUtils`).
+4. **Classes componentes e helpers funcionais**: `CpfFormatter`, `CnpjGenerator`, `cpf_fmt()`, `cnpj_gen()` e símbolos relacionados.
 
 Todas as abordagens expõem as mesmas opções e comportamento dentro de cada domínio. Para tabelas de opções completas e detalhes específicos de cada componente, consulte o README de cada [pacote incluído](#pacotes-incluidos).
 
@@ -131,8 +131,8 @@ Todas as abordagens expõem as mesmas opções e comportamento dentro de cada do
 
 O `br_utils` em nível de módulo é uma instância pré-construída de `BrUtils`. Use para chamadas rápidas:
 
-- **`cpf`**: Acesso aos utils de CPF (`CpfUtils`). Use `br_utils.cpf.format()`, `br_utils.cpf.generate()`, `br_utils.cpf.is_valid()` com as mesmas opções do [cpf-utils](../cpf-utils/README.pt.md).
-- **`cnpj`**: Acesso aos utils de CNPJ (`CnpjUtils`). Use `br_utils.cnpj.format()`, `br_utils.cnpj.generate()`, `br_utils.cnpj.is_valid()` com as mesmas opções do [cnpj-utils](../cnpj-utils/README.pt.md).
+- **`cpf`**: Acesso aos utils de CPF (`CpfUtils`). Use `br_utils.cpf.format()`, `br_utils.cpf.generate()`, `br_utils.cpf.is_valid()` com as mesmas opções do [cpf-utils](packages/cpf-utils/README.pt.md).
+- **`cnpj`**: Acesso aos utils de CNPJ (`CnpjUtils`). Use `br_utils.cnpj.format()`, `br_utils.cnpj.generate()`, `br_utils.cnpj.is_valid()` com as mesmas opções do [cnpj-utils](packages/cnpj-utils/README.pt.md).
 
 ### `BrUtils` (classe)
 
@@ -217,11 +217,11 @@ utils.cnpj.is_valid(                     # True
 )
 ```
 
-Passar uma instância de `CnpjFormatterOptions`, `CnpjGeneratorOptions` ou `CnpjValidatorOptions` ao construtor de `BrUtils` armazena esse objeto por referência — mutá-lo depois afeta chamadas subsequentes sem sobrescrita por chamada.
+Passar uma instância de `CnpjFormatterOptions`, `CnpjGeneratorOptions` ou `CnpjValidatorOptions` ao construtor de `BrUtils` armazena esse objeto por referência; mutá-lo depois afeta chamadas subsequentes sem sobrescrita por chamada.
 
 ### Operações de CPF
 
-Os métodos de CPF são acessados via `utils.cpf`, `CpfUtils` ou os helpers `cpf_*()` de `br_utils.cpf`. O CPF usa a API v2 de [`cpf-utils`](../cpf-utils/README.pt.md): entrada `str` ou sequência em `format()` / `is_valid()`, sobrescritas por mapeamento ou palavra-chave por chamada e exceções estruturadas.
+Os métodos de CPF são acessados via `utils.cpf`, `CpfUtils` ou os helpers `cpf_*()` de `br_utils.cpf`. O CPF usa a API v2 de [`cpf-utils`](packages/cpf-utils/README.pt.md): entrada `str` ou sequência em `format()` / `is_valid()`, sobrescritas por mapeamento ou palavra-chave por chamada e exceções estruturadas.
 
 #### Formatação (`format` / `cpf_fmt`)
 
@@ -287,7 +287,7 @@ cpf_val('11144477735')                    # True
 
 ### Operações de CNPJ
 
-Os métodos de CNPJ são acessados via `utils.cnpj`, `CnpjUtils` ou os helpers `cnpj_*()` de `br_utils.cnpj`. O CNPJ usa a API v2 de [`cnpj-utils`](../cnpj-utils/README.pt.md).
+Os métodos de CNPJ são acessados via `utils.cnpj`, `CnpjUtils` ou os helpers `cnpj_*()` de `br_utils.cnpj`. O CNPJ usa a API v2 de [`cnpj-utils`](packages/cnpj-utils/README.pt.md).
 
 #### Formatação (`format` / `cnpj_fmt`)
 
@@ -434,7 +434,7 @@ utils.cnpj.validator.is_valid('03603568000195')  # True
 
 ### Misturando estilos
 
-Use `BrUtils` onde uma configuração compartilhada ajuda, e componentes ou helpers isolados em outros pontos — são as mesmas classes subjacentes:
+Use `BrUtils` onde uma configuração compartilhada ajuda, e componentes ou helpers isolados em outros pontos; são as mesmas classes subjacentes:
 
 ```python
 from br_utils import BrUtils
@@ -469,9 +469,9 @@ cnpj_val('98.765.432/0001-98')   # True
 - **`CpfUtils`**, **`cpf_utils`**: Agregador de domínio CPF e seu singleton padrão (de `cpf-utils`).
 - **`CnpjUtils`**, **`cnpj_utils`**: Agregador de domínio CNPJ e seu singleton padrão (de `cnpj-utils`).
 
-**`br_utils.cpf`** — todas as exportações de [cpf-utils](../cpf-utils/README.pt.md) (ex.: `cpf_fmt`, `cpf_gen`, `cpf_val`, classes de formatador/gerador/validador, opções, exceções).
+**`br_utils.cpf`**: todas as exportações de [cpf-utils](packages/cpf-utils/README.pt.md) (ex.: `cpf_fmt`, `cpf_gen`, `cpf_val`, classes de formatador/gerador/validador, opções, exceções).
 
-**`br_utils.cnpj`** — todas as exportações de [cnpj-utils](../cnpj-utils/README.pt.md) (ex.: `cnpj_fmt`, `cnpj_gen`, `cnpj_val`, classes de formatador/gerador/validador, opções, exceções).
+**`br_utils.cnpj`**: todas as exportações de [cnpj-utils](packages/cnpj-utils/README.pt.md) (ex.: `cnpj_fmt`, `cnpj_gen`, `cnpj_val`, classes de formatador/gerador/validador, opções, exceções).
 
 ### Erros e exceções
 
@@ -518,8 +518,8 @@ Para listas exaustivas de exceções e comportamento em casos extremos, consulte
 
 | Pacote | Principais recursos | README |
 |---------|----------------|--------|
-| [`cpf-utils`](https://pypi.org/project/cpf-utils) | `CpfUtils`, `CpfFormatter`, `CpfGenerator`, `CpfValidator`, `cpf_fmt()`, `cpf_gen()`, `cpf_val()` | [docs](../cpf-utils/README.pt.md) |
-| [`cnpj-utils`](https://pypi.org/project/cnpj-utils) | `CnpjUtils`, `CnpjFormatter`, `CnpjGenerator`, `CnpjValidator`, `cnpj_fmt()`, `cnpj_gen()`, `cnpj_val()` | [docs](../cnpj-utils/README.pt.md) |
+| [`cpf-utils`](https://pypi.org/project/cpf-utils) | `CpfUtils`, `CpfFormatter`, `CpfGenerator`, `CpfValidator`, `cpf_fmt()`, `cpf_gen()`, `cpf_val()` | [docs](packages/cpf-utils/README.pt.md) |
+| [`cnpj-utils`](https://pypi.org/project/cnpj-utils) | `CnpjUtils`, `CnpjFormatter`, `CnpjGenerator`, `CnpjValidator`, `cnpj_fmt()`, `cnpj_gen()`, `cnpj_val()` | [docs](packages/cnpj-utils/README.pt.md) |
 
 Todos os símbolos de CPF estão disponíveis em **`br_utils.cpf`**; todos os de CNPJ em **`br_utils.cnpj`**. Demos interativas: [CPF](https://cpf-utils.vercel.app/) e [CNPJ](https://cnpj-utils.vercel.app/).
 
@@ -534,11 +534,11 @@ Contribuições são bem-vindas! Consulte as [Diretrizes de contribuição](http
 
 ## Licença
 
-Este projeto está sob a licença MIT — veja o arquivo [LICENSE](https://github.com/LacusSolutions/br-utils-py/blob/main/LICENSE).
+Este projeto está sob a licença MIT; veja o arquivo [LICENSE](https://github.com/LacusSolutions/br-utils-py/blob/main/LICENSE).
 
 ## Changelog
 
-Veja o [CHANGELOG](./CHANGELOG.md) para alterações e histórico de versões.
+Veja o [CHANGELOG](packages/br-utilities/CHANGELOG.md) para alterações e histórico de versões.
 
 ---
 

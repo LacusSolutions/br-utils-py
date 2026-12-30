@@ -1,18 +1,18 @@
 # AGENTS.md
 
-This file is the **primary entry point** for AI agents working in the Python subrepo. Read this file first. It provides baseline rules for every task and links to the specialized harnesses in [`context/`](context/) for task-specific instructions.
+This file is the **primary entry point** for AI agents working in the Python subrepo. Read this file first. It provides baseline rules for every task and links to the specialized harnesses in [`.agents/`](.agents/) for task-specific instructions.
 
-**Reference standard:** all packages follow a single, current generation — there is no legacy/migration split. `packages/cnpj-*` and `packages/cpf-*` are symmetric modern implementations (options classes with property setters, full exception hierarchies, `pytest-describe` specs). Use `packages/cnpj-gen` and `packages/cnpj-utils` as canonical references for new or updated packages.
+**Reference standard:** all packages follow a single, current generation; there is no legacy/migration split. `packages/cnpj-*` and `packages/cpf-*` are symmetric modern implementations (options classes with property setters, full exception hierarchies, `pytest-describe` specs). Use `packages/cnpj-gen` and `packages/cnpj-utils` as canonical references for new or updated packages.
 
 ## Instruction precedence
 
 When instructions conflict, **the more specific scope wins**:
 
-1. **`packages/<pkg>/context/`** — package-level harness (if present)
-2. **`packages/<pkg>/AGENTS.md`** — package-level agent rules (if present)
-3. **Repository root** — [`context/`](context/) harnesses, then this file
+1. **`packages/<pkg>/.agents/`**: package-level harness (if present)
+2. **`packages/<pkg>/AGENTS.md`**: package-level agent rules (if present)
+3. **Repository root**: [`.agents/`](.agents/) harnesses, then this file
 
-Apply every layer relevant to your task. Where a package-level `AGENTS.md` or `context/` entry contradicts or overrides root-level guidance, follow the package-level instruction.
+Apply every layer relevant to your task. Where a package-level `AGENTS.md` or `.agents/` entry contradicts or overrides root-level guidance, follow the package-level instruction. Human-facing conventions extracted from the harnesses live in [`docs/`](docs/README.md).
 
 ---
 
@@ -20,7 +20,7 @@ Apply every layer relevant to your task. Where a package-level `AGENTS.md` or `c
 
 ### Runtime and package manager
 
-The project uses **Python** (`>=3.10,<4.0`, CI tests 3.10 through 3.14) and **pip**. Each package has its own `pyproject.toml` — there is no hoisted monorepo install. Install dev tooling and all packages editable-from-source with the root helper:
+The project uses **Python** (`>=3.10,<4.0`, CI tests 3.10 through 3.14) and **pip**. Each package has its own `pyproject.toml`; there is no hoisted monorepo install. Install dev tooling and all packages editable-from-source with the root helper:
 
 ```bash
 python require                 # dev tools + all packages (editable)
@@ -32,7 +32,7 @@ Do not assume a global install covers package dependencies. Prefer pip over any 
 
 ### Dependencies
 
-See [`context/dependencies.md`](context/dependencies.md) for the full policy (approval, PyPI versioning, internal dep direction, dependency closure inspection).
+See [`.agents/dependencies.md`](.agents/dependencies.md) for the full policy (approval, PyPI versioning, internal dep direction, dependency closure inspection).
 
 ### Project structure
 
@@ -60,13 +60,13 @@ Two package folders do **not** match their import name: `utils` → `lacus.utils
 
 Shared tooling lives at the Python subrepo root:
 
-- `run` — monorepo dev CLI (`python run <command> [args...]`)
-- `require` — editable install helper (`python require [pkg]`)
-- `.ruff.toml` — shared Ruff lint + format config (line length 100)
-- `setup.cfg` — shared Black config (line length 100)
-- `.pre-commit-config.yaml` — git hooks (pre-commit, commit-msg, pre-push)
-- `requirements-dev.txt` — shared dev tooling versions
-- `scripts/` — dev CLI implementation (`build.py`, `lint.py`, `test.py`, `discover.py`, etc.)
+- `run`: monorepo dev CLI (`python run <command> [args...]`)
+- `require`: editable install helper (`python require [pkg]`)
+- `.ruff.toml`: shared Ruff lint + format config (line length 100)
+- `setup.cfg`: shared Black config (line length 100)
+- `.pre-commit-config.yaml`: git hooks (pre-commit, commit-msg, pre-push)
+- `requirements-dev.txt`: shared dev tooling versions
+- `scripts/`: dev CLI implementation (`build.py`, `lint.py`, `test.py`, `discover.py`, etc.)
 
 Prefer changing these only when necessary and in line with existing patterns. Do not add per-package Ruff or Black config files.
 
@@ -92,7 +92,7 @@ python run lint path/to/file  # a package, path, or single file
 
 From inside a package directory (`packages/<pkg>/`): `python run lint`.
 
-See [`context/lint-config.md`](context/lint-config.md) for the full setup and the rule against per-package config files.
+See [`.agents/lint-config.md`](.agents/lint-config.md) for the full setup and the rule against per-package config files.
 
 ### Commit and standards
 
@@ -102,7 +102,7 @@ Install hooks with `python run hooks install`.
 
 ### CI
 
-See [`context/ci-release.md`](context/ci-release.md) for the full pipeline (matrix Python versions, reusable lint and test workflows, what agents must not run, local validation commands).
+See [`.agents/ci-release.md`](.agents/ci-release.md) for the full pipeline (matrix Python versions, reusable lint and test workflows, what agents must not run, local validation commands).
 
 ---
 
@@ -116,7 +116,7 @@ See [`context/ci-release.md`](context/ci-release.md) for the full pipeline (matr
 
 ### Lint / format (DRY)
 
-See [`context/lint-config.md`](context/lint-config.md) for the shared config, run flow, and the rule against adding per-package lint config files.
+See [`.agents/lint-config.md`](.agents/lint-config.md) for the shared config, run flow, and the rule against adding per-package lint config files.
 
 ### Source layout
 
@@ -126,7 +126,7 @@ See [`context/lint-config.md`](context/lint-config.md) for the shared config, ru
 
 ### Docstrings
 
-See [`context/docstrings.md`](context/docstrings.md) for conventions (PEP 257, class/method docs, `Raises:`, attribute docstrings on constants, cross-references, tone).
+See [`.agents/docstrings.md`](.agents/docstrings.md) for conventions (PEP 257, class/method docs, `Raises:`, attribute docstrings on constants, cross-references, tone).
 
 ### Commit scope
 
@@ -134,51 +134,32 @@ If a commit touches only one package directory (`packages/<pkg-name>/`), use the
 
 ### Changelog
 
-See [`context/changelogs.md`](context/changelogs.md) for the full workflow (when to add an entry, SemVer bump decision, format, section headings, conciseness rules). Agents **do** edit `packages/<pkg>/CHANGELOG.md` directly — changelogs are managed manually.
+See [`.agents/changelogs.md`](.agents/changelogs.md) for the full workflow (when to add an entry, SemVer bump decision, format, section headings, conciseness rules). Agents **do** edit `packages/<pkg>/CHANGELOG.md` directly; changelogs are managed manually.
 
 ### API and docs
 
-Use [`context/public-api.md`](context/public-api.md) as the coordination checklist for any public API change (new class, function signature, option, exception, or export). It links to the specialized harnesses for source, docstrings, tests, README, and changelog. All README rules are in [`context/readme-docs.md`](context/readme-docs.md).
+Use [`.agents/public-api.md`](.agents/public-api.md) as the coordination checklist for any public API change (new class, function signature, option, exception, or export). It links to the specialized harnesses for source, docstrings, tests, README, and changelog. All README rules are in [`.agents/readme-docs.md`](.agents/readme-docs.md).
 
 ### CHANGELOG.md
 
-Edit `packages/<pkg>/CHANGELOG.md` following the rules in [`context/changelogs.md`](context/changelogs.md). Do **not** run `python run release` or `python run publish` — those prepare release notes and publish to PyPI, and are the developer's responsibility.
+Edit `packages/<pkg>/CHANGELOG.md` following the rules in [`.agents/changelogs.md`](.agents/changelogs.md). Do **not** run `python run release` or `python run publish`; those prepare release notes and publish to PyPI, and are the developer's responsibility.
 
 ---
 
 ## Agent harnesses
 
-Task-specific instructions live in [`context/`](context/). The harness catalog — IDs, files, and triggers — is [`context/README.md`](context/README.md). Read and follow the matching harness file **in full** before starting the task.
+Task-specific instructions live in [`.agents/`](.agents/). The harness catalog (IDs, files, and triggers) is [`.agents/README.md`](.agents/README.md). Read and follow the matching harness file **in full** before starting the task.
 
-A package may define its own `packages/<pkg>/context/` or `packages/<pkg>/AGENTS.md`; those override conflicting root harness or README rules for that package (see [Instruction precedence](#instruction-precedence) above).
-
-### Skill ↔ harness mapping
-
-Cursor agents may load these workspace skills as a shortcut; each skill is a thin pointer to the canonical harness:
-
-| Cursor skill | Harness file | When triggered |
-|--------------|-------------|----------------|
-| `readme-py` | [`context/readme-docs.md`](context/readme-docs.md) | Writing or reviewing `README.md` / `README.pt.md` |
-| `unit-tests-py` | [`context/unit-tests.md`](context/unit-tests.md) | Writing, reviewing, or running tests |
-| `changelogs-py` | [`context/changelogs.md`](context/changelogs.md) | Editing `CHANGELOG.md`; choosing a SemVer bump |
-| `package-arch-py` | [`context/package-arch.md`](context/package-arch.md) | Adding or changing `src/` code |
-| `public-api-py` | [`context/public-api.md`](context/public-api.md) | Any public API change |
-| `new-package-py` | [`context/new-package.md`](context/new-package.md) | Scaffolding a new package |
-| `lint-config-py` | [`context/lint-config.md`](context/lint-config.md) | Editing lint/format config |
-| `docstrings-py` | [`context/docstrings.md`](context/docstrings.md) | Adding or reviewing docstrings |
-| `packaging-py` | [`context/packaging.md`](context/packaging.md) | Editing `pyproject.toml`, build, or publish |
-| `domain-parity-py` | [`context/domain-parity.md`](context/domain-parity.md) | CPF ↔ CNPJ parity check |
-| `aggregator-package-py` | [`context/aggregator-package.md`](context/aggregator-package.md) | Working on `cpf-utils`, `cnpj-utils`, or `br-utilities` |
-| `ci-release-py` | [`context/ci-release.md`](context/ci-release.md) | Editing CI workflows; local validation |
-| `dependencies-py` | [`context/dependencies.md`](context/dependencies.md) | Adding or changing dependencies |
+A package may define its own `packages/<pkg>/.agents/` or `packages/<pkg>/AGENTS.md`; those override conflicting root harness or README rules for that package (see [Instruction precedence](#instruction-precedence) above).
 
 ---
 
-## Key paths
+## Reference paths
 
 | Purpose | Path |
 |---------|------|
-| Agent harnesses (catalog) | `context/` |
+| Agent harnesses (catalog) | `.agents/` |
+| Contributor guides (human-facing docs) | `docs/` |
 | Shared Ruff config | `.ruff.toml` |
 | Shared Black config | `setup.cfg` |
 | Dev CLI entry | `run` (`python run lint`, `python run test`, etc.) |

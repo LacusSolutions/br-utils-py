@@ -38,8 +38,8 @@ Before contributing, please:
 ### Prerequisites
 
 - **Python** 3.10 through 3.14 (CI tests all supported versions)
-- **pip** (latest version) — for package management
-- **Git** — for version control
+- **pip** (latest version) for package management
+- **Git** for version control
 
 ### Installation
 
@@ -156,9 +156,7 @@ br-utils-py/python/
 ├── require                 # Install monorepo dependencies (editable)
 ├── run                     # Main monorepo run script
 ├── setup.cfg               # Black configuration
-├── AGENTS.md               # Agent/contributor baseline rules
-├── CLAUDE.md               # Pointer to AGENTS.md
-├── context/                # Task-specific contributor/agent harnesses
+├── docs/                   # Contributor guides (architecture, tests, packaging, CI, ...)
 └── README.md               # Project documentation
 ```
 
@@ -186,9 +184,9 @@ We welcome contributions in the following areas:
 
 ### Cross-language parity
 
-The Python packages mirror the JavaScript and PHP implementations in the broader `br-utils` monorepo. When changing public API behavior, check the corresponding suites under `js/packages/` and `php/packages/` and follow the business rules documented in their `AGENTS.md` files.
+The Python packages mirror the JavaScript and PHP implementations in the broader `br-utils` monorepo. When changing public API behavior, check the corresponding suites under `js/packages/` and `php/packages/` and follow the business rules documented in those repositories' contributor documentation.
 
-Python-specific conventions (architecture, options classes, exception hierarchy, docstrings, tests, changelogs, packaging, and CI) are documented in [`AGENTS.md`](AGENTS.md) and the task-specific harnesses under [`context/`](context/). Read the relevant harness before making changes.
+Python-specific conventions (architecture, options classes, exception hierarchy, docstrings, tests, changelogs, packaging, and CI) are documented in the [contributor guides](docs/README.md). Read the relevant guide before making changes.
 
 ## Development Workflow
 
@@ -309,7 +307,7 @@ Use `test_*` functions only when the describe/it pattern does not fit (e.g., par
 - **Behavioral coverage**: Cover happy paths, boundary conditions, and error cases
 - **Cross-language alignment**: Prefer extending existing reference-suite cases over inventing new ones
 - **Self-documenting specs**: Use descriptive `describe_*` / `it_*` names; document dropped or Python-specific cases in the module docstring
-- **Local coverage** (optional): `pytest --cov=src --cov-report=term-missing` from a package directory — coverage tooling is available but not enforced in CI
+- **Local coverage** (optional): `pytest --cov=src --cov-report=term-missing` from a package directory; coverage tooling is available but not enforced in CI
 
 ## Code Style
 
@@ -318,17 +316,17 @@ Use `test_*` functions only when the describe/it pattern does not fit (e.g., par
 - Follow **PEP 8** coding standards
 - Use **type hints** for all function parameters and return types
 - Use **`__slots__`** on service classes with fixed attributes (generators, formatters, domain utils)
-- Use regular **classes with property setters** for options objects — not dataclasses
+- Use regular **classes with property setters** for options objects, not dataclasses
 - Follow **PEP 257** for docstrings
 - Use **snake_case** for functions and variables
 - Use **`from __future__ import annotations`** in modules that benefit from forward references
 
 ### Exception hierarchy
 
-Packages distinguish **errors** (wrong type — subclass `TypeError`) from **exceptions** (invalid value — subclass `Exception`):
+Packages distinguish **errors** (wrong type, subclass `TypeError`) from **exceptions** (invalid value, subclass `Exception`):
 
-- `CpfGeneratorOptionsTypeError` — option has the wrong type
-- `CpfGeneratorOptionPrefixInvalidException` — prefix value is invalid
+- `CpfGeneratorOptionsTypeError`: option has the wrong type
+- `CpfGeneratorOptionPrefixInvalidException`: prefix value is invalid
 
 Follow this pattern when adding new failure modes.
 
@@ -346,7 +344,7 @@ Configuration lives in `.ruff.toml` (lint rules and Ruff formatter) and `setup.c
 - **Double quotes** for strings
 - **Trailing commas** in multi-line structures
 
-Run `python run lint` before committing — the pre-commit hook does the same.
+Run `python run lint` before committing; the pre-commit hook does the same.
 
 ### Naming Conventions
 
@@ -414,9 +412,9 @@ Do **not** add changelog entries for dev-only changes (tests, CI, lint config, `
 
 Follow [Semantic Versioning](https://semver.org/):
 
-- **major** — breaking API or behavior change
-- **minor** — new public API or feature
-- **patch** — bug fix or non-breaking improvement
+- **major**: breaking API or behavior change
+- **minor**: new public API or feature
+- **patch**: bug fix or non-breaking improvement
 
 See existing changelogs (e.g., `packages/cpf-gen/CHANGELOG.md`) for format and tone.
 
@@ -539,7 +537,7 @@ Add any other context or screenshots about the feature request.
 
 - **GitHub Issues**: For bugs and feature requests
 - **Documentation**: Check the README, package READMEs, and inline docstrings
-- **Contributor & agent guides**: [`AGENTS.md`](AGENTS.md) for baseline rules and the task-specific harnesses under [`context/`](context/)
+- **Contributor guides**: [`docs/`](docs/README.md) for architecture, testing, packaging, changelogs, and CI conventions
 
 ## License
 

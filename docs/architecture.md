@@ -1,28 +1,15 @@
----
-id: package-arch
-title: Package implementation architecture
-scope: packages/*/src/**/*.py
-triggers:
-  - implementing or changing package source code
-  - adding a new class, exception, or option
-  - designing or reviewing src/ layout
-  - adding error handling (raising vs on_fail)
-  - changing or adding snake_case helper functions
-  - working on the exceptions or types modules
----
+# Package architecture
 
-# package-arch
-
-Follow the repeatable implementation architecture when adding or changing source code in any `packages/*` package. All paths are relative to the repo root.
+How source code is organized in each `packages/*` package. All paths are relative to the `python/` repository root.
 
 ## Single generation
 
-Unlike the sibling PHP subrepo, the Python monorepo has **one current generation** — CPF and CNPJ are symmetric modern implementations. There is no legacy pattern to avoid. Use the CNPJ packages as the canonical reference for every archetype.
+The Python monorepo has **one current generation**: CPF and CNPJ are symmetric modern implementations. There is no legacy pattern to avoid. Use the CNPJ packages as the canonical reference for every archetype.
 
 ## Package archetypes
 
 | Archetype | Examples | Role |
-|-----------|----------|------|
+| --------- | -------- | ---- |
 | **DV** (check digits) | `cpf-dv`, `cnpj-dv` | Main class only; no helper function |
 | **Val** (validator) | `cpf-val`, `cnpj-val` | Main class + snake_case helper + Options |
 | **Fmt** (formatter) | `cpf-fmt`, `cnpj-fmt` | Main class + snake_case helper + Options |
@@ -35,7 +22,7 @@ Unlike the sibling PHP subrepo, the Python monorepo has **one current generation
 Source lives under `src/<import_namespace>/`. The import namespace equals the PyPI distribution name for most packages; two folders differ:
 
 | Folder | PyPI name | Import namespace | `src/` path |
-|--------|-----------|------------------|-------------|
+| ------ | --------- | ---------------- | ----------- |
 | `cnpj-gen` (and most) | `cnpj-gen` | `cnpj_gen` | `src/cnpj_gen/` |
 | `utils` | `lacus.utils` | `lacus.utils` | `src/lacus/utils/` |
 | `br-utilities` | `br-utilities` | `br_utils` | `src/br_utils/` |
@@ -64,7 +51,7 @@ src/<ns>/
   types.py                     # Type aliases, Literals, TypedDicts
 ```
 
-> A package with no configurable options omits the `<domain>_<role>_options.py` module (and its `DEFAULT_*` constants). `cpf-val` is the current example — the CPF validator takes no options, unlike `cnpj-val`. See [`context/domain-parity.md`](domain-parity.md#intentional-divergences-not-bugs).
+> A package with no configurable options omits the `<domain>_<role>_options.py` module (and its `DEFAULT_*` constants). `cpf-val` is the current example: the CPF validator takes no options, unlike `cnpj-val`. See [Domain parity](domain-parity.md#intentional-divergences-not-bugs).
 
 ### Foundation (`utils`)
 
@@ -94,9 +81,11 @@ src/br_utils/
   cpf/__init__.py              # re-exports CpfUtils, cpf_utils
 ```
 
+See [Aggregator packages](aggregator-packages.md) for façade conventions.
+
 ## Public exports (`__init__.py`)
 
-Every package exposes its public API from `__init__.py` with an explicit `__all__` (sorted) and a module-level `__version__` string. Ruff ignores `F401` (unused import) in `__init__.py` — re-exports are intentional.
+Every package exposes its public API from `__init__.py` with an explicit `__all__` (sorted) and a module-level `__version__` string. Ruff ignores `F401` (unused import) in `__init__.py`; re-exports are intentional.
 
 ```python
 from .cnpj_gen import cnpj_gen
@@ -119,7 +108,7 @@ __all__ = [
 __version__ = "0.0.0"
 ```
 
-The `__version__` placeholder stays `"0.0.0"` in source; the real version is injected at build time (see [`context/packaging.md`](packaging.md)).
+The `__version__` placeholder stays `"0.0.0"` in source; the real version is injected at build time (see [Packaging](packaging.md)).
 
 ## Main class pattern
 
@@ -165,7 +154,7 @@ Rationale: the helper is a stateless call-once API; the class is a stateful, reu
 
 ## Options class pattern (Fmt / Gen / Val)
 
-Options are **regular classes with property setters — not dataclasses**.
+Options are **regular classes with property setters**, not dataclasses.
 
 - Defaults live as class attributes `DEFAULT_<OPTION>` with attribute docstrings.
 - The constructor accepts a single options mapping/instance, `*extra_overrides` merged in order, and keyword-only per-option values.
@@ -197,7 +186,7 @@ class CnpjGeneratorOptions:
 The packages distinguish **errors** (wrong type) from **exceptions** (right type, invalid value / business-rule failure):
 
 | Error category | Handling |
-|----------------|---------|
+| -------------- | -------- |
 | **Type errors** (wrong Python type passed) | Always `raise` a subclass of the package's `*TypeError` (which extends the builtin `TypeError`) |
 | **Business-rule / value failures** (e.g. option out of range, invalid prefix) | `raise` a subclass of the package's `*Exception` (which extends the builtin `Exception`) |
 | **Input length / normalization failure** (Fmt / Val) | Invoke the configured `on_fail` callback with `(value, exception)`; its return value is used as the result. The default `on_fail` returns an empty string and must never raise |
@@ -243,30 +232,12 @@ CnpjGeneratorOptionsInput: TypeAlias = CnpjGeneratorOptions | Mapping[str, Any] 
 utils → {cpf,cnpj}-dv → {cpf,cnpj}-{fmt,gen,val} → {cpf,cnpj}-utils → br-utilities
 ```
 
-Upstream packages must not import downstream ones. `utils` is a leaf with no internal deps. To inspect the live graph from `pyproject.toml` declarations, see [`context/dependencies.md`](dependencies.md#inspecting-internal-dependencies).
-
-## Checklist
-
-- [ ] `src/<ns>/` layout matches the archetype (DV / Val / Fmt / Gen / Foundation / Aggregator)
-- [ ] `from __future__ import annotations` at the top; type-only imports under `TYPE_CHECKING`
-- [ ] Public API exported from `__init__.py` with sorted `__all__` and `__version__ = "0.0.0"`
-- [ ] `__slots__` on service classes with fixed attributes
-- [ ] snake_case helper present for Val/Fmt/Gen; class is the primary entry point for DV
-- [ ] Options are classes with property setters (not dataclasses); defaults as `DEFAULT_*` constants
-- [ ] Type errors raise `*TypeError`; value failures raise `*Exception`; length/normalization failures use `on_fail`
-- [ ] `exceptions.py` defines base + concrete subclasses with structured attributes
-- [ ] `types.py` holds `Literal`/`TypedDict`/`TypeAlias` definitions
-- [ ] Docstrings on all exported symbols per [`context/docstrings.md`](docstrings.md)
-- [ ] Tests per [`context/unit-tests.md`](unit-tests.md)
-
-## Package-level overrides
-
-Before applying this harness, check whether the target package defines `packages/<pkg>/AGENTS.md` or `packages/<pkg>/context/`. If either exists and contradicts this file on the same topic, **follow the package-level instruction** (see [`context/README.md`](README.md#instruction-precedence)).
+Upstream packages must not import downstream ones. `utils` is a leaf with no internal deps. To inspect the live graph from `pyproject.toml` declarations, see [Dependencies](dependencies.md#inspecting-internal-dependencies).
 
 ## Reference packages
 
-| Archetype | Canonical package | Key files |
-|-----------|------------------|-----------|
+| Archetype | Canonical package | Files |
+| --------- | ----------------- | --------- |
 | DV | `cnpj-dv` | `src/cnpj_dv/cnpj_check_digits.py`, `src/cnpj_dv/exceptions.py` |
 | Fmt | `cnpj-fmt` | `src/cnpj_fmt/cnpj_formatter.py`, `..._options.py`, `cnpj_fmt.py` |
 | Val | `cnpj-val` | `src/cnpj_val/cnpj_validator.py`, `..._options.py`, `types.py` |
@@ -274,3 +245,5 @@ Before applying this harness, check whether the target package defines `packages
 | Foundation | `utils` | `src/lacus/utils/describe_type.py` |
 | Aggregator | `cnpj-utils` | `src/cnpj_utils/cnpj_utils.py` |
 | Top aggregator | `br-utilities` | `src/br_utils/br_utils.py`, `src/br_utils/cpf/`, `src/br_utils/cnpj/` |
+
+Related guides: [Docstrings](docstrings.md), [Testing](testing.md).

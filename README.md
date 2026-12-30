@@ -79,7 +79,7 @@ from br_utils.cnpj import (
 )
 ```
 
-Functional helpers (`cpf_fmt`, `cnpj_fmt`, and related symbols) are **not** re-exported from the package root — import them from `br_utils.cpf` or `br_utils.cnpj`.
+Functional helpers (`cpf_fmt`, `cnpj_fmt`, and related symbols) are **not** re-exported from the package root; import them from `br_utils.cpf` or `br_utils.cnpj`.
 
 ## Quick start
 
@@ -133,10 +133,10 @@ cnpj_val(cnpj)   # True
 
 You can work in four equivalent ways:
 
-1. **`br_utils`** — pre-built `BrUtils` singleton with shared defaults across both CPF and CNPJ domains.
-2. **`BrUtils`** — create your own instance with custom default CPF and CNPJ settings.
-3. **Domain aggregators** — `CpfUtils` and `CnpjUtils` directly (same classes used internally by `BrUtils`).
-4. **Component classes and functional helpers** — `CpfFormatter`, `CnpjGenerator`, `cpf_fmt()`, `cnpj_gen()`, and related symbols.
+1. **`br_utils`**: pre-built `BrUtils` singleton with shared defaults across both CPF and CNPJ domains.
+2. **`BrUtils`**: create your own instance with custom default CPF and CNPJ settings.
+3. **Domain aggregators**: `CpfUtils` and `CnpjUtils` directly (same classes used internally by `BrUtils`).
+4. **Component classes and functional helpers**: `CpfFormatter`, `CnpjGenerator`, `cpf_fmt()`, `cnpj_gen()`, and related symbols.
 
 All approaches expose the same options and behavior within each domain. For full option tables and component-specific details, see the README of each [bundled package](#bundled-packages).
 
@@ -144,8 +144,8 @@ All approaches expose the same options and behavior within each domain. For full
 
 The module-level `br_utils` is a pre-built `BrUtils` instance. Use it for quick one-off calls:
 
-- **`cpf`**: Access the CPF utilities (`CpfUtils`). Use `br_utils.cpf.format()`, `br_utils.cpf.generate()`, `br_utils.cpf.is_valid()` with the same options as in [cpf-utils](../cpf-utils/README.md).
-- **`cnpj`**: Access the CNPJ utilities (`CnpjUtils`). Use `br_utils.cnpj.format()`, `br_utils.cnpj.generate()`, `br_utils.cnpj.is_valid()` with the same options as in [cnpj-utils](../cnpj-utils/README.md).
+- **`cpf`**: Access the CPF utilities (`CpfUtils`). Use `br_utils.cpf.format()`, `br_utils.cpf.generate()`, `br_utils.cpf.is_valid()` with the same options as in [cpf-utils](packages/cpf-utils/README.md).
+- **`cnpj`**: Access the CNPJ utilities (`CnpjUtils`). Use `br_utils.cnpj.format()`, `br_utils.cnpj.generate()`, `br_utils.cnpj.is_valid()` with the same options as in [cnpj-utils](packages/cnpj-utils/README.md).
 
 ### `BrUtils` (class)
 
@@ -230,11 +230,11 @@ utils.cnpj.is_valid(                     # True
 )
 ```
 
-Passing a `CnpjFormatterOptions`, `CnpjGeneratorOptions`, or `CnpjValidatorOptions` instance to the `BrUtils` constructor stores that object by reference — mutating it later affects subsequent calls with no per-call override.
+Passing a `CnpjFormatterOptions`, `CnpjGeneratorOptions`, or `CnpjValidatorOptions` instance to the `BrUtils` constructor stores that object by reference; mutating it later affects subsequent calls with no per-call override.
 
 ### CPF operations
 
-CPF methods are accessed via `utils.cpf`, `CpfUtils`, or the `cpf_*()` helpers from `br_utils.cpf`. CPF uses the v2 API from [`cpf-utils`](../cpf-utils/README.md): `str` or sequence input for `format()` / `is_valid()`, mapping or keyword overrides per call, and structured exceptions.
+CPF methods are accessed via `utils.cpf`, `CpfUtils`, or the `cpf_*()` helpers from `br_utils.cpf`. CPF uses the v2 API from [`cpf-utils`](packages/cpf-utils/README.md): `str` or sequence input for `format()` / `is_valid()`, mapping or keyword overrides per call, and structured exceptions.
 
 #### Formatting (`format` / `cpf_fmt`)
 
@@ -300,7 +300,7 @@ cpf_val('11144477735')                    # True
 
 ### CNPJ operations
 
-CNPJ methods are accessed via `utils.cnpj`, `CnpjUtils`, or the `cnpj_*()` helpers from `br_utils.cnpj`. CNPJ uses the v2 API from [`cnpj-utils`](../cnpj-utils/README.md).
+CNPJ methods are accessed via `utils.cnpj`, `CnpjUtils`, or the `cnpj_*()` helpers from `br_utils.cnpj`. CNPJ uses the v2 API from [`cnpj-utils`](packages/cnpj-utils/README.md).
 
 #### Formatting (`format` / `cnpj_fmt`)
 
@@ -447,7 +447,7 @@ utils.cnpj.validator.is_valid('03603568000195')  # True
 
 ### Mixing styles
 
-Use `BrUtils` where a shared configuration helps, and standalone components or helpers elsewhere — they are the same underlying classes:
+Use `BrUtils` where a shared configuration helps, and standalone components or helpers elsewhere; they are the same underlying classes:
 
 ```python
 from br_utils import BrUtils
@@ -482,9 +482,9 @@ cnpj_val('98.765.432/0001-98')   # True
 - **`CpfUtils`**, **`cpf_utils`**: CPF domain aggregator and its default singleton (from `cpf-utils`).
 - **`CnpjUtils`**, **`cnpj_utils`**: CNPJ domain aggregator and its default singleton (from `cnpj-utils`).
 
-**`br_utils.cpf`** — all exports from [cpf-utils](../cpf-utils/README.md) (e.g. `cpf_fmt`, `cpf_gen`, `cpf_val`, formatter/generator/validator classes, options, exceptions).
+**`br_utils.cpf`**: all exports from [cpf-utils](packages/cpf-utils/README.md) (e.g. `cpf_fmt`, `cpf_gen`, `cpf_val`, formatter/generator/validator classes, options, exceptions).
 
-**`br_utils.cnpj`** — all exports from [cnpj-utils](../cnpj-utils/README.md) (e.g. `cnpj_fmt`, `cnpj_gen`, `cnpj_val`, formatter/generator/validator classes, options, exceptions).
+**`br_utils.cnpj`**: all exports from [cnpj-utils](packages/cnpj-utils/README.md) (e.g. `cnpj_fmt`, `cnpj_gen`, `cnpj_val`, formatter/generator/validator classes, options, exceptions).
 
 ### Errors & Exceptions
 
@@ -531,8 +531,8 @@ For exhaustive exception lists and edge-case behavior, see each [bundled package
 
 | Package | Main resources | README |
 |---------|----------------|--------|
-| [`cpf-utils`](https://pypi.org/project/cpf-utils) | `CpfUtils`, `CpfFormatter`, `CpfGenerator`, `CpfValidator`, `cpf_fmt()`, `cpf_gen()`, `cpf_val()` | [docs](../cpf-utils/README.md) |
-| [`cnpj-utils`](https://pypi.org/project/cnpj-utils) | `CnpjUtils`, `CnpjFormatter`, `CnpjGenerator`, `CnpjValidator`, `cnpj_fmt()`, `cnpj_gen()`, `cnpj_val()` | [docs](../cnpj-utils/README.md) |
+| [`cpf-utils`](https://pypi.org/project/cpf-utils) | `CpfUtils`, `CpfFormatter`, `CpfGenerator`, `CpfValidator`, `cpf_fmt()`, `cpf_gen()`, `cpf_val()` | [docs](packages/cpf-utils/README.md) |
+| [`cnpj-utils`](https://pypi.org/project/cnpj-utils) | `CnpjUtils`, `CnpjFormatter`, `CnpjGenerator`, `CnpjValidator`, `cnpj_fmt()`, `cnpj_gen()`, `cnpj_val()` | [docs](packages/cnpj-utils/README.md) |
 
 All CPF symbols are available under **`br_utils.cpf`**; all CNPJ symbols under **`br_utils.cnpj`**. Interactive demos: [CPF](https://cpf-utils.vercel.app/) and [CNPJ](https://cnpj-utils.vercel.app/).
 
@@ -551,7 +551,7 @@ This project is licensed under the MIT License - see the [LICENSE](https://githu
 
 ## Changelog
 
-See [CHANGELOG](./CHANGELOG.md) for a list of changes and version history.
+See [CHANGELOG](packages/br-utilities/CHANGELOG.md) for a list of changes and version history.
 
 ---
 
