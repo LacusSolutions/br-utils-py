@@ -1,3 +1,5 @@
+![br-utils-commons for Python](https://br-utils.vercel.app/img/cover_commons.jpg)
+
 # BR Utils Commons
 
 [![PyPI Version](https://img.shields.io/pypi/v/br-utils-commons)](https://pypi.org/project/br-utils-commons)
