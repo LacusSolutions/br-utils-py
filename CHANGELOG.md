@@ -1,5 +1,11 @@
 # cpf-val
 
+## 2.0.1
+
+### Patch Changes
+
+- **Dependencies** — Replace `lacus.utils` with `br-utils-commons` for type descriptions in error messages.
+
 ## 2.0.0
 
 ### 🎉 v2 at a glance 🎊

@@ -24,7 +24,7 @@ A Python utility to validate CPF (Brazilian Individual's Taxpayer ID).
 - ✅ **Format agnostic**: Strips every non-digit character before validation
 - ✅ **Repeated-digit rejection**: All-identical-digit CPFs (e.g. `111.111.111-11`, `00000000000`) are rejected
 - ✅ **Typed input validation**: Dedicated `TypeError` subclass for invalid input type
-- ✅ **Minimal dependencies**: [`cpf-dv`](https://pypi.org/project/cpf-dv/) for check-digit calculation and [`lacus.utils`](https://pypi.org/project/lacus.utils/) for type descriptions in error messages
+- ✅ **Minimal dependencies**: [`cpf-dv`](https://pypi.org/project/cpf-dv/) for check-digit calculation and [`br-utils-commons`](https://pypi.org/project/br-utils-commons/) for type descriptions in error messages
 - ✅ **Dual API style**: Object-oriented (`CpfValidator`) and functional (`cpf_val()`)
 
 ## Installation
