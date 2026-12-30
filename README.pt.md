@@ -13,7 +13,7 @@ Utilitário em Python para gerar CNPJs válidos (Cadastro Nacional da Pessoa Jur
 - ✅ **Formatação**: Opção de retornar a string no formato padrão (`00.000.000/0000-00`)
 - ✅ **Gerador reutilizável**: Classe `CnpjGenerator` com opções padrão e sobrescritas por chamada
 - ✅ **Type hints**: Desenvolvido para Python 3.10+ com anotações de tipo completas
-- ✅ **Dependências mínimas**: Apenas pacotes internos `lacus.utils` e `cnpj-dv` para geração de sequência aleatória e cálculo dos dígitos verificadores
+- ✅ **Dependências mínimas**: Apenas pacotes internos `br-utils-commons` e `cnpj-dv` para geração de sequência aleatória e cálculo dos dígitos verificadores
 - ✅ **Tratamento de erros**: Erros de tipo e exceções específicas para opções inválidas
 
 ## Instalação
