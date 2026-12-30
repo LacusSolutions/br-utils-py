@@ -11,7 +11,7 @@ The package distinguishes between **errors** and **exceptions**:
 import json
 from typing import Any
 
-from lacus.utils import describe_type
+from br_utils_commons import describe_type
 
 from .types import CpfInput
 
