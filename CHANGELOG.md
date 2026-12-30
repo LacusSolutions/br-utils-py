@@ -1,5 +1,11 @@
 # cnpj-fmt
 
+## 2.0.3
+
+### Patch Changes
+
+- **Dependencies** — Replace `lacus.utils` with `br-utils-commons` for type descriptions in error messages.
+
 ## 2.0.2
 
 ### Patch Changes
