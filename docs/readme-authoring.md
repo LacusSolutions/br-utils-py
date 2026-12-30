@@ -14,7 +14,7 @@ English `README.md` is the source of truth for structure and content. Any change
 
 **Omit from `README.pt.md` (English `README.md` only):**
 
-- The **badges row** (PyPI / CI / license shields). Keep the cover image (or H1) and optional callouts.
+- The **badges row** (PyPI / CI / license shields). Keep the cover image (and the foundation H1 title) and optional callouts.
 - The **`## Python Support`** section (and its Portuguese heading `## Suporte a Python`). Do not translate or recreate the Python version badge table in Portuguese docs.
 
 ### Changelog links
@@ -33,7 +33,7 @@ Package `CHANGELOG.md` files are edited manually. READMEs link to the changelog 
 
 | Archetype | Examples | Distinct traits |
 | --------- | -------- | --------------- |
-| **Foundation** | `commons` | H1 title; per-function API docs; no formatter/generator/validator usage sections |
+| **Foundation** | `commons` | Cover image + H1 title; per-function API docs; no formatter/generator/validator usage sections |
 | **Single-purpose** | `cnpj-fmt`, `cnpj-val`, `cnpj-gen`, `cnpj-dv`, `cpf-*` | Cover image; Usage + API; options tables; class + helper function pattern |
 | **Aggregator** | `cnpj-utils`, `cpf-utils` | Cover image; wraps leaf packages; Usage inlines sub-options; links to leaf READMEs |
 | **Top aggregator** | `br-utilities` | Cover image; wraps both domains; links to domain aggregator READMEs |
@@ -43,7 +43,8 @@ Special sections (only when relevant): `## Calculation algorithm` for DV package
 ## Section order (mandatory)
 
 ```
-[Cover image OR H1 title]
+[Cover image]
+[H1 title]              ← foundation packages only
 [Badges row]            ← English README.md only; omit from README.pt.md
 [Optional blockquote callouts]
 [One-paragraph description]
@@ -63,13 +64,13 @@ Made with ❤️ by Lacus Solutions
 
 ## Header block
 
-### Cover image (single-purpose & aggregator)
+### Cover image (all archetypes)
 
 ```markdown
 ![<pkg> for Python](https://br-utils.vercel.app/img/cover_<pkg>.jpg)
 ```
 
-Use the package folder slug (e.g. `cnpj-gen`). Foundation packages use an H1 instead.
+Use the package folder slug (e.g. `cnpj-gen`, `commons`). Foundation packages also add an H1 title directly below the cover image.
 
 ### Badges (English only, six, in this order)
 

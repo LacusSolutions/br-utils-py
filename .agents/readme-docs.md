@@ -26,7 +26,7 @@ English `README.md` is the source of truth for structure and content. Any change
 
 **Omit from `README.pt.md` (English `README.md` only):**
 
-- The **badges row** (PyPI / CI / license shields). Keep the cover image (or H1) and optional callouts.
+- The **badges row** (PyPI / CI / license shields). Keep the cover image (and the foundation H1 title) and optional callouts.
 - The **`## Python Support`** section (and its Portuguese heading `## Suporte a Python`). Do not translate or recreate the Python version badge table in Portuguese docs.
 
 ### Changelog links

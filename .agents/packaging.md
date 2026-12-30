@@ -41,7 +41,7 @@ Before applying this harness, check whether the target package defines `packages
 | Concern | Path |
 |---------|------|
 | Canonical leaf config | `packages/cnpj-gen/pyproject.toml` |
-| Foundation config (namespace pkg) | `packages/commons/pyproject.toml` |
+| Foundation config | `packages/commons/pyproject.toml` |
 | Build implementation | `scripts/build.py` |
 | Version injection | `scripts/version.py` |
 | Publish implementation | `scripts/publish.py` |
