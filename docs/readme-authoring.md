@@ -10,7 +10,7 @@ The root `README.md` at `python/README.md` documents the `br-utilities` project.
 
 ### Portuguese parity
 
-English `README.md` is the source of truth for structure and content. Any change to a package's `README.md` must be reflected in that package's `README.pt.md` (faithful translation), **except** the English-only elements listed below. Most packages have both; `utils` (foundation) has English only.
+English `README.md` is the source of truth for structure and content. Any change to a package's `README.md` must be reflected in that package's `README.pt.md` (faithful translation), **except** the English-only elements listed below. Most packages have both; `commons` (foundation) has English only.
 
 **Omit from `README.pt.md` (English `README.md` only):**
 
@@ -33,7 +33,7 @@ Package `CHANGELOG.md` files are edited manually. READMEs link to the changelog 
 
 | Archetype | Examples | Distinct traits |
 | --------- | -------- | --------------- |
-| **Foundation** | `utils` | H1 title; per-function API docs; no formatter/generator/validator usage sections |
+| **Foundation** | `commons` | H1 title; per-function API docs; no formatter/generator/validator usage sections |
 | **Single-purpose** | `cnpj-fmt`, `cnpj-val`, `cnpj-gen`, `cnpj-dv`, `cpf-*` | Cover image; Usage + API; options tables; class + helper function pattern |
 | **Aggregator** | `cnpj-utils`, `cpf-utils` | Cover image; wraps leaf packages; Usage inlines sub-options; links to leaf READMEs |
 | **Top aggregator** | `br-utilities` | Cover image; wraps both domains; links to domain aggregator READMEs |
@@ -75,7 +75,7 @@ Use the package folder slug (e.g. `cnpj-gen`). Foundation packages use an H1 ins
 
 > Include only in `README.md`. Never add these shields to `README.pt.md`.
 
-Replace `<pypi-name>` with the PyPI distribution name (`cnpj-gen`, `lacus.utils`, `br-utilities`):
+Replace `<pypi-name>` with the PyPI distribution name (`cnpj-gen`, `br-utils-commons`, `br-utilities`):
 
 ```markdown
 [![PyPI Version](https://img.shields.io/pypi/v/<pypi-name>)](https://pypi.org/project/<pypi-name>)
@@ -212,7 +212,7 @@ Made with ❤️ by [Lacus Solutions](https://github.com/LacusSolutions)
 - [ ] Error behavior (raise vs on_fail) is explicit
 - [ ] Leaf README links present (aggregators)
 - [ ] CHANGELOG footer links to ./CHANGELOG.md
-- [ ] README.pt.md present (except utils) and updated when README.md changes
+- [ ] README.pt.md present (except commons) and updated when README.md changes
 - [ ] README.pt.md omits badges row and ## Suporte a Python
 - [ ] Footer boilerplate unchanged
 ```

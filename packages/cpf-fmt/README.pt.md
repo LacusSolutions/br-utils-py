@@ -12,7 +12,7 @@ Utilitário em Python para formatar CPF (Cadastro de Pessoa Física) como valor 
 - ✅ **Mascaramento**: Ocultação opcional de um intervalo de índices com string de substituição configurável (`hidden`, `hidden_key`, `hidden_start`, `hidden_end`)
 - ✅ **Saída HTML e URL**: `escape` opcional (entidades HTML) e `encode` opcional (codificação tipo componente de URI, semelhante ao `encodeURIComponent` do JavaScript)
 - ✅ **Erro de tamanho sem exceção**: Comprimento inválido após sanitização é tratado via `on_fail` (o padrão retorna string vazia)
-- ✅ **Dependências mínimas**: Apenas [`lacus.utils`](https://pypi.org/project/lacus.utils/)
+- ✅ **Dependências mínimas**: Apenas [`br-utils-commons`](https://pypi.org/project/br-utils-commons/)
 - ✅ **Tratamento de erros**: Erros de tipo para uso incorreto da API; validação de opções com exceções específicas
 
 ## Instalação

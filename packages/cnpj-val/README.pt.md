@@ -14,7 +14,7 @@ Utilitário em Python para validar CNPJ (Cadastro Nacional da Pessoa Jurídica).
 - ✅ **Sensibilidade a maiúsculas opcional**: Com `case_sensitive` em `False`, letras minúsculas são aceitas para CNPJ alfanumérico
 - ✅ **Sobrescrita por chamada**: Padrões da instância podem ser sobrescritos apenas naquela chamada a `is_valid()`
 - ✅ **Validação tipada de opções**: Subclasses de `TypeError` / `Exception` para uso inválido de opções ou entrada
-- ✅ **Dependências mínimas**: [`cnpj-dv`](https://pypi.org/project/cnpj-dv/) para cálculo dos dígitos verificadores e [`lacus.utils`](https://pypi.org/project/lacus.utils/) para descrição de tipos nas mensagens de erro
+- ✅ **Dependências mínimas**: [`cnpj-dv`](https://pypi.org/project/cnpj-dv/) para cálculo dos dígitos verificadores e [`br-utils-commons`](https://pypi.org/project/br-utils-commons/) para descrição de tipos nas mensagens de erro
 - ✅ **API dupla**: Orientada a objetos (`CnpjValidator`) e funcional (`cnpj_val()`)
 
 ## Instalação

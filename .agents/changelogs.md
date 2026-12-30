@@ -26,7 +26,7 @@ Maintain `packages/<pkg>/CHANGELOG.md` files following the rules in the [changel
 
 Follow [the full workflow](../docs/changelogs.md): determine the latest released tag, inspect the top of `CHANGELOG.md`, skip dev-only changes, choose the SemVer bump, and match the section format and conciseness rules. Agent reminders:
 
-- The heading and tag prefix use the **PyPI distribution name** (`utils` → `lacus.utils`, `br-utilities` → `br-utilities`).
+- The heading and tag prefix use the **PyPI distribution name** (`commons` → `br-utils-commons`, `br-utilities` → `br-utilities`).
 - If the top section is greater than the latest released tag, append/refine it (promote the version if a more severe change arrives) instead of creating a new one.
 - Skip entries for test-only, CI, lint, dev-dependency, or other dev-only changes.
 - One sentence per bullet, bold topic or commit short-SHA first, ≤ 8 bullets per version section.

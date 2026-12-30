@@ -23,10 +23,10 @@ Manage dependencies in the `br-utils-py` monorepo following the policy in the [d
 - Follow the strict **dependency direction**: upstream packages must not depend on downstream ones:
 
 ```
-utils → {cpf,cnpj}-dv → {cpf,cnpj}-{fmt,gen,val} → {cpf,cnpj}-utils → br-utilities
+commons → {cpf,cnpj}-dv → {cpf,cnpj}-{fmt,gen,val} → {cpf,cnpj}-utils → br-utilities
 ```
 
-Reverse edges (e.g. `utils` importing from `cnpj-fmt`) are forbidden.
+Reverse edges (e.g. `commons` importing from `cnpj-fmt`) are forbidden.
 
 - Shared dev tooling lives in the root `requirements-dev.txt`; do not add per-package dev dependencies. Each package's `pyproject.toml` `dependencies` lists only its **runtime** deps.
 - Internal dependencies reference **published PyPI versions**, not path/editable references. (The `python require` helper installs them editable locally, but the declared constraint targets the published distribution.)

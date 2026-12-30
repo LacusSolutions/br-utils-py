@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
+from br_utils_commons import generate_random_sequence
 from cnpj_dv import CnpjCheckDigits
 from cnpj_dv.exceptions import CnpjCheckDigitsException
-from lacus.utils import generate_random_sequence
 
 from .cnpj_generator_options import CNPJ_PREFIX_MAX_LENGTH, CnpjGeneratorOptions
 

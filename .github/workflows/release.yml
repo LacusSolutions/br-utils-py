@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       package:
-        description: 'Monorepo package directory name (e.g. cpf-val, utils). PyPI name is read from pyproject.toml.'
+        description: 'Monorepo package directory name (e.g. cpf-val, commons). PyPI name is read from pyproject.toml.'
         required: true
         type: string
       version:

@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
+from br_utils_commons import generate_random_sequence
 from cpf_dv import CpfCheckDigits
 from cpf_dv.exceptions import CpfCheckDigitsException
-from lacus.utils import generate_random_sequence
 
 from .cpf_generator_options import CPF_PREFIX_MAX_LENGTH, CpfGeneratorOptions
 

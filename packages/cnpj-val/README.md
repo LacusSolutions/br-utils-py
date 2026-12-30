@@ -27,7 +27,7 @@ A Python utility to validate CNPJ (Brazilian Business Tax ID).
 - ✅ **Optional case sensitivity**: When `case_sensitive` is `False`, lowercase letters are accepted for alphanumeric CNPJ
 - ✅ **Per-call override model**: Instance defaults can be overridden for one `is_valid()` call only
 - ✅ **Typed option validation**: Dedicated `TypeError` / `Exception` subclasses for invalid option or input usage
-- ✅ **Minimal dependencies**: [`cnpj-dv`](https://pypi.org/project/cnpj-dv/) for check-digit calculation and [`lacus.utils`](https://pypi.org/project/lacus.utils/) for type descriptions in error messages
+- ✅ **Minimal dependencies**: [`cnpj-dv`](https://pypi.org/project/cnpj-dv/) for check-digit calculation and [`br-utils-commons`](https://pypi.org/project/br-utils-commons/) for type descriptions in error messages
 - ✅ **Dual API style**: Object-oriented (`CnpjValidator`) and functional (`cnpj_val()`)
 
 ## Installation

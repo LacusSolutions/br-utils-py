@@ -22,7 +22,7 @@ The root `README.md` at `python/README.md` documents the `br-utilities` project.
 
 ### Portuguese parity
 
-English `README.md` is the source of truth for structure and content. Any change to a package's `README.md` must be reflected in that package's `README.pt.md` (faithful translation), **except** the English-only elements listed below. Most packages have both; `utils` (foundation) has English only.
+English `README.md` is the source of truth for structure and content. Any change to a package's `README.md` must be reflected in that package's `README.pt.md` (faithful translation), **except** the English-only elements listed below. Most packages have both; `commons` (foundation) has English only.
 
 **Omit from `README.pt.md` (English `README.md` only):**
 
@@ -58,7 +58,7 @@ Before applying this harness, check whether the target package defines `packages
 - [ ] Error behavior (raise vs `on_fail`) is explicit
 - [ ] Leaf README links present (aggregators)
 - [ ] CHANGELOG footer links to `./CHANGELOG.md`
-- [ ] `README.pt.md` present (except `utils`) and updated when `README.md` changes
+- [ ] `README.pt.md` present (except `commons`) and updated when `README.md` changes
 - [ ] `README.pt.md` omits badges row and `## Suporte a Python`
 - [ ] Footer boilerplate unchanged
 

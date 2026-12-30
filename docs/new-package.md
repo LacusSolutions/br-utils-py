@@ -18,11 +18,11 @@ Step-by-step checklist for adding a new package to the `br-utils-py` monorepo. A
 | `{domain}-dv` | `cnpj-dv` |
 | `{domain}-utils` (aggregator) | `cnpj-utils` |
 | `br-*` (multi-domain aggregator) | `br-utilities` |
-| Foundation utility | `utils` |
+| Foundation utility | `commons` |
 
 ## Step 1: Create the directory structure
 
-The import namespace is the underscored distribution name (e.g. `cnpj-gen` → `cnpj_gen`); foundation uses `lacus/<pkg>` and a top aggregator uses its own namespace.
+The import namespace is the underscored distribution name (e.g. `cnpj-gen` → `cnpj_gen`, `br-utils-commons` → `br_utils_commons`); a top aggregator uses its own namespace (`br-utilities` → `br_utils`).
 
 ```
 packages/<pkg>/

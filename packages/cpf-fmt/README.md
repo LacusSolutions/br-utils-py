@@ -25,7 +25,7 @@ A Python utility to format CPF (Brazilian Individual's Taxpayer ID).
 - ✅ **Masking**: Optional hiding of a digit range with a configurable replacement string (`hidden`, `hidden_key`, `hidden_start`, `hidden_end`)
 - ✅ **HTML & URL output**: Optional `escape` (HTML entities) and `encode` (URI component encoding, similar to JavaScript `encodeURIComponent`)
 - ✅ **Length errors without throwing**: Invalid length after sanitization is handled via `on_fail` (default returns an empty string)
-- ✅ **Minimal dependencies**: Only [`lacus.utils`](https://pypi.org/project/lacus.utils/)
+- ✅ **Minimal dependencies**: Only [`br-utils-commons`](https://pypi.org/project/br-utils-commons/)
 - ✅ **Error handling**: Type errors for wrong API use; option validation via dedicated exception classes
 
 ## Installation

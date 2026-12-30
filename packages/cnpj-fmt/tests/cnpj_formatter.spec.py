@@ -7,7 +7,7 @@ the business rules documented in ``AGENTS.md``.
 
 Dropped cases:
 - ``undefined`` input type (JavaScript-only; Python uses ``None`` with
-  ``actual_type`` ``"NoneType"`` via ``lacus.utils.describe_type``).
+  ``actual_type`` ``"NoneType"`` via ``br_utils_commons.describe_type``).
 """
 
 import re

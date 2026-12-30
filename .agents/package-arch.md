@@ -53,7 +53,7 @@ Before applying this harness, check whether the target package defines `packages
 | Fmt | `cnpj-fmt` |
 | Val | `cnpj-val` |
 | Gen | `cnpj-gen` |
-| Foundation | `utils` |
+| Foundation | `commons` |
 | Aggregator | `cnpj-utils` |
 | Top aggregator | `br-utilities` |
 

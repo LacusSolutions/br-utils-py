@@ -135,7 +135,7 @@ br-utils-py/python/
 │   ├── cpf-gen/            # CPF generator
 │   ├── cpf-utils/          # CPF domain aggregator
 │   ├── cpf-val/            # CPF validator
-│   └── utils/              # Shared helpers (PyPI: lacus.utils)
+│   └── commons/            # Shared helpers (PyPI: br-utils-commons)
 ├── scripts/                # Monorepo management scripts
 │   ├── build.py            # Build script
 │   ├── clean.py            # Clean script
@@ -160,7 +160,7 @@ br-utils-py/python/
 └── README.md               # Project documentation
 ```
 
-Two package folders do not match their import name: `utils` → `lacus.utils` and `br-utilities` → `br_utils`. All other folders match their import namespace (e.g. `cnpj-gen` → `cnpj_gen`).
+Two package folders do not match their import name: `commons` → `br_utils_commons` and `br-utilities` → `br_utils`. All other folders match their import namespace (e.g. `cnpj-gen` → `cnpj_gen`).
 
 ## Contributing Guidelines
 
@@ -235,9 +235,9 @@ git commit -m "docs: update README with new examples"
 git commit -m "test(cpf-gen): add specs for prefix option"
 ```
 
-Valid scopes: `br-utils`, `cnpj-fmt`, `cnpj-dv`, `cnpj-gen`, `cnpj-val`, `cnpj-utils`, `cpf-fmt`, `cpf-dv`, `cpf-gen`, `cpf-val`, `cpf-utils`, `utils`, `internal`
+Valid scopes: `br-utils`, `br-utils-commons`, `cnpj-fmt`, `cnpj-dv`, `cnpj-gen`, `cnpj-val`, `cnpj-utils`, `cpf-fmt`, `cpf-dv`, `cpf-gen`, `cpf-val`, `cpf-utils`, `internal`
 
-Use `br-utils` (not `br-utilities`) when committing changes to the `br-utilities` package folder.
+Use `br-utils` (not `br-utilities`) when committing changes to the `br-utilities` package folder, and `br-utils-commons` (not `commons`) for the `commons` package folder.
 
 ### 5. Push and Create PR
 

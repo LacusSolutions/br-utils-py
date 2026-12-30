@@ -14,7 +14,7 @@ except ImportError:
 def _find_init_file(pkg_path: Path) -> Path:
     """Resolve the __init__.py path from pyproject.toml's dynamic version attr.
 
-    Reads ``[tool.setuptools.dynamic.version] attr`` (e.g. ``lacus.utils.__version__``),
+    Reads ``[tool.setuptools.dynamic.version] attr`` (e.g. ``br_utils_commons.__version__``),
     strips the trailing ``.__version__``, converts dots to path separators, and
     returns ``<pkg_path>/src/<module/path>/__init__.py``.
     """

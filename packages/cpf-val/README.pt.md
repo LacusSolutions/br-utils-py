@@ -11,7 +11,7 @@ Utilitário em Python para validar CPF (Cadastro de Pessoa Física).
 - ✅ **Agnóstico ao formato**: Remove todos os caracteres não numéricos antes de validar
 - ✅ **Rejeição de dígitos repetidos**: CPFs com todos os dígitos iguais (ex.: `111.111.111-11`, `00000000000`) são rejeitados
 - ✅ **Validação tipada de entrada**: Subclasse dedicada de `TypeError` para tipo de entrada inválido
-- ✅ **Dependências mínimas**: [`cpf-dv`](https://pypi.org/project/cpf-dv/) para cálculo dos dígitos verificadores e [`lacus.utils`](https://pypi.org/project/lacus.utils/) para descrição de tipos nas mensagens de erro
+- ✅ **Dependências mínimas**: [`cpf-dv`](https://pypi.org/project/cpf-dv/) para cálculo dos dígitos verificadores e [`br-utils-commons`](https://pypi.org/project/br-utils-commons/) para descrição de tipos nas mensagens de erro
 - ✅ **API dupla**: Orientada a objetos (`CpfValidator`) e funcional (`cpf_val()`)
 
 ## Instalação

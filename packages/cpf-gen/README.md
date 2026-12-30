@@ -23,7 +23,7 @@ A Python utility to generate valid CPF (Brazilian Individual's Taxpayer ID) valu
 - ✅ **Formatting**: Option to return the standard formatted string (`000.000.000-00`)
 - ✅ **Reusable generator**: `CpfGenerator` class with default options and per-call overrides
 - ✅ **Type hints**: Built for Python 3.10+ with full type annotations
-- ✅ **Minimal dependencies**: Only internal packages `lacus.utils` and `cpf-dv` for random sequence generation and check-digit calculation
+- ✅ **Minimal dependencies**: Only internal packages `br-utils-commons` and `cpf-dv` for random sequence generation and check-digit calculation
 - ✅ **Error handling**: Specific type errors and exceptions for invalid options
 
 ## Installation

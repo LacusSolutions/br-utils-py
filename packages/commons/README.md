@@ -1,13 +1,13 @@
-# Lacus Solutions' Utils
+# BR Utils Commons
 
-[![PyPI Version](https://img.shields.io/pypi/v/lacus.utils)](https://pypi.org/project/lacus.utils)
-[![PyPI Downloads](https://img.shields.io/pypi/dm/lacus.utils)](https://pypi.org/project/lacus.utils)
-[![Python Version](https://img.shields.io/pypi/pyversions/lacus.utils)](https://www.python.org/)
+[![PyPI Version](https://img.shields.io/pypi/v/br-utils-commons)](https://pypi.org/project/br-utils-commons)
+[![PyPI Downloads](https://img.shields.io/pypi/dm/br-utils-commons)](https://pypi.org/project/br-utils-commons)
+[![Python Version](https://img.shields.io/pypi/pyversions/br-utils-commons)](https://www.python.org/)
 [![Test Status](https://img.shields.io/github/actions/workflow/status/LacusSolutions/br-utils-py/ci.yml?label=ci/cd)](https://github.com/LacusSolutions/br-utils-py/actions)
 [![Last Update Date](https://img.shields.io/github/last-commit/LacusSolutions/br-utils-py)](https://github.com/LacusSolutions/br-utils-py)
 [![Project License](https://img.shields.io/github/license/LacusSolutions/br-utils-py)](https://github.com/LacusSolutions/br-utils-py/blob/main/LICENSE)
 
-Reusable utilities library for Lacus Solutions' Python packages.
+Reusable utilities library for BR Utils Python packages.
 
 ## Python Support
 
@@ -24,13 +24,13 @@ Reusable utilities library for Lacus Solutions' Python packages.
 ## Installation
 
 ```bash
-$ pip install lacus.utils
+$ pip install br-utils-commons
 ```
 
 ## Import
 
 ```python
-from lacus.utils import describe_type, generate_random_sequence, SequenceType
+from br_utils_commons import describe_type, generate_random_sequence, SequenceType
 ```
 
 ## Quick Start
@@ -53,7 +53,7 @@ generate_random_sequence(8, "alphanumeric") # e.g. '8ZFB2K09'
 
 ## API
 
-All functions are implemented in [`src/lacus/utils/`](src/lacus/utils/) and covered by tests in [`tests/`](tests/).
+All functions are implemented in [`src/br_utils_commons/`](src/br_utils_commons/) and covered by tests in [`tests/`](tests/).
 
 ### `describe_type(value) -> str`
 

@@ -50,5 +50,5 @@ Before applying this harness, check whether the target package defines `packages
 | Options class with attribute docstrings | `packages/cnpj-gen/src/cnpj_gen/cnpj_generator_options.py` |
 | Exception hierarchy docstrings | `packages/cnpj-gen/src/cnpj_gen/exceptions.py` |
 | Type aliases + TypedDict | `packages/cnpj-gen/src/cnpj_gen/types.py` |
-| Doctest examples | `packages/utils/src/lacus/utils/describe_type.py` |
+| Doctest examples | `packages/commons/src/br_utils_commons/describe_type.py` |
 | Full guide | [Docstring guide](../docs/docstrings.md) |

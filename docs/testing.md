@@ -42,7 +42,7 @@ Test-only changes are **dev-only**; do not add a changelog entry for spec edits,
 
 | Archetype | Examples | Typical spec files |
 | --------- | -------- | ------------------ |
-| **Foundation** | `utils` | One `*.spec.py` per `src/` module |
+| **Foundation** | `commons` | One `*.spec.py` per `src/` module |
 | **Single-purpose** | `cnpj-fmt`, `cnpj-val`, `cnpj-gen`, `cnpj-dv`, `cpf-*` | Main class spec, options spec, helper spec, `exceptions.spec.py` |
 | **Aggregator** | `cnpj-utils`, `cpf-utils`, `br-utilities` | Aggregator class spec delegating to sub-packages |
 
