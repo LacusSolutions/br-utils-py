@@ -40,7 +40,7 @@ The repository is a monorepo with 12 independent packages under `packages/*`. So
 
 ```
 packages/
-  utils/           # Shared helpers (PyPI: lacus.utils, import: lacus.utils)
+  commons/         # Shared helpers (PyPI: br-utils-commons, import: br_utils_commons)
   cpf-dv/          # CPF check digits
   cpf-fmt/         # CPF formatter
   cpf-gen/         # CPF generator
@@ -54,7 +54,7 @@ packages/
   br-utilities/    # Top-level CPF + CNPJ aggregator (PyPI: br-utilities, import: br_utils)
 ```
 
-Two package folders do **not** match their import name: `utils` → `lacus.utils`, `br-utilities` → `br_utils`. All others match (`cnpj-gen` → `cnpj_gen`).
+Two package folders do **not** match their import name: `commons` → `br_utils_commons`, `br-utilities` → `br_utils`. All others match (`cnpj-gen` → `cnpj_gen`).
 
 ### Configurations
 
@@ -72,10 +72,10 @@ Prefer changing these only when necessary and in line with existing patterns. Do
 
 ### Package strategy
 
-Packages are split by domain (`utils`, `cpf-*`, `cnpj-*`, `br-utilities`). Follow the existing dependency direction:
+Packages are split by domain (`commons`, `cpf-*`, `cnpj-*`, `br-utilities`). Follow the existing dependency direction:
 
 ```
-utils → {cpf,cnpj}-dv → {cpf,cnpj}-{fmt,gen,val} → {cpf,cnpj}-utils → br-utilities
+commons → {cpf,cnpj}-dv → {cpf,cnpj}-{fmt,gen,val} → {cpf,cnpj}-utils → br-utilities
 ```
 
 Upstream packages must not import downstream ones.
@@ -96,7 +96,7 @@ See [`.agents/lint-config.md`](.agents/lint-config.md) for the full setup and th
 
 ### Commit and standards
 
-**pre-commit** git hooks and **conventional-pre-commit** enforce conventional commits on every commit. Use the package folder name as the scope when changes are isolated to one package: `<type>(<pkg-name>): <message>` (e.g. `fix(cnpj-val): correct check digit`). Use `br-utils` (not `br-utilities`) as the scope for the `br-utilities` package. Valid scopes: `br-utils`, `cnpj-fmt`, `cnpj-dv`, `cnpj-gen`, `cnpj-val`, `cnpj-utils`, `cpf-fmt`, `cpf-dv`, `cpf-gen`, `cpf-val`, `cpf-utils`, `utils`, `internal`.
+**pre-commit** git hooks and **conventional-pre-commit** enforce conventional commits on every commit. Use the package folder name as the scope when changes are isolated to one package: `<type>(<pkg-name>): <message>` (e.g. `fix(cnpj-val): correct check digit`). Use `br-utils` (not `br-utilities`) as the scope for the `br-utilities` package, and `br-utils-commons` (not `commons`) as the scope for the `commons` package. Valid scopes: `br-utils`, `br-utils-commons`, `cnpj-fmt`, `cnpj-dv`, `cnpj-gen`, `cnpj-val`, `cnpj-utils`, `cpf-fmt`, `cpf-dv`, `cpf-gen`, `cpf-val`, `cpf-utils`, `internal`.
 
 Install hooks with `python run hooks install`.
 
@@ -130,7 +130,7 @@ See [`.agents/docstrings.md`](.agents/docstrings.md) for conventions (PEP 257, c
 
 ### Commit scope
 
-If a commit touches only one package directory (`packages/<pkg-name>/`), use the package folder name as the conventional commit scope (see [Commit and standards](#commit-and-standards)).
+If a commit touches only one package directory (`packages/<pkg-name>/`), use the package folder name as the conventional commit scope, except `commons` → `br-utils-commons` and `br-utilities` → `br-utils` (see [Commit and standards](#commit-and-standards)).
 
 ### Changelog
 

@@ -19,7 +19,7 @@ Use this guide when a change touches CPF packages and you need to determine whet
 | `cpf-val` | `cnpj-val` |
 | `cpf-utils` | `cnpj-utils` |
 
-`utils` and `br-utilities` are shared/aggregate, so no counterpart check is needed.
+`commons` and `br-utilities` are shared/aggregate, so no counterpart check is needed.
 
 ## Intentional divergences (not bugs)
 

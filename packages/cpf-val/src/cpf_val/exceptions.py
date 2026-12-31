@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from lacus.utils import describe_type
+from br_utils_commons import describe_type
 
 
 class CpfValidatorTypeError(TypeError):

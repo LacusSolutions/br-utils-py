@@ -10,10 +10,10 @@ Manage dependencies in the `br-utils-py` monorepo following the rules below. All
 - Follow the strict **dependency direction**: upstream packages must not depend on downstream ones:
 
 ```
-utils → {cpf,cnpj}-dv → {cpf,cnpj}-{fmt,gen,val} → {cpf,cnpj}-utils → br-utilities
+commons → {cpf,cnpj}-dv → {cpf,cnpj}-{fmt,gen,val} → {cpf,cnpj}-utils → br-utilities
 ```
 
-Reverse edges (e.g. `utils` importing from `cnpj-fmt`) are forbidden.
+Reverse edges (e.g. `commons` importing from `cnpj-fmt`) are forbidden.
 
 - Shared dev tooling lives in the root `requirements-dev.txt`; do not add per-package dev dependencies. Each package's `pyproject.toml` `dependencies` lists only its **runtime** deps.
 - Internal dependencies reference **published PyPI versions**, not path/editable references. (The `python require` helper installs them editable locally, but the declared constraint targets the published distribution.)
@@ -47,15 +47,15 @@ Python packages depend on each other via published PyPI version constraints in `
 ```toml
 [project]
 dependencies = [
-  "cnpj-dv>=2.0.0,<2.1.0",
-  "lacus.utils>=1.0.0,<2.0.0",
+  "cnpj-dv>=3.0.0,<3.1.0",
+  "br-utils-commons>=1.0.0,<2.0.0",
 ]
 ```
 
 ### Version constraint convention
 
 - **BR Utils monorepo packages** (`cpf-*`, `cnpj-*`, `br-utilities`): pin to a single minor line, `>=X.Y.0,<X.(Y+1).0`, allowing only patch updates. This prevents unexpected minor-version features from propagating between packages without an explicit constraint bump and changelog visibility.
-- **`lacus.utils`** (standalone foundation package with its own roadmap): allow the whole major line, `>=X.Y.0,<(X+1).0.0`, so bug fixes and new features are adopted while excluding major versions.
+- **`br-utils-commons`** (standalone foundation package with its own roadmap): allow the whole major line, `>=X.Y.0,<(X+1).0.0`, so bug fixes and new features are adopted while excluding major versions.
 
 When bumping a monorepo internal dependency, look up the latest published tag:
 
@@ -69,9 +69,9 @@ Strip the `<dist-name>@` prefix (e.g. `2.0.3`) and write the new pinned range.
 
 | Package | Allowed upstream deps |
 | ------- | --------------------- |
-| `utils` | (none, foundation) |
-| `{cpf,cnpj}-dv` | `lacus.utils` |
-| `{cpf,cnpj}-{fmt,gen,val}` | `lacus.utils`, same-domain `-dv` |
+| `commons` | (none, foundation) |
+| `{cpf,cnpj}-dv` | `br-utils-commons` |
+| `{cpf,cnpj}-{fmt,gen,val}` | `br-utils-commons`, same-domain `-dv` |
 | `{cpf,cnpj}-utils` | all same-domain leaf packages |
 | `br-utilities` | `cpf-utils`, `cnpj-utils` (and by extension all leaves) |
 

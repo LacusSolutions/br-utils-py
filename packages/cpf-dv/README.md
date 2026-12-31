@@ -26,7 +26,7 @@ A Python utility to calculate check digits on CPF (Brazilian Individual's Taxpay
 - ✅ **Lazy evaluation**: Check digits are calculated only when accessed (via properties)
 - ✅ **Caching**: Calculated values are cached for subsequent access
 - ✅ **Type hints**: Built with Python 3.10+ type annotations
-- ✅ **Minimal dependencies**: Only [`lacus.utils`](https://pypi.org/project/lacus.utils)
+- ✅ **Minimal dependencies**: Only [`br-utils-commons`](https://pypi.org/project/br-utils-commons)
 - ✅ **Error handling**: Specific types for type, length, and invalid CPF scenarios (`TypeError` vs `Exception` semantics)
 
 ## Installation

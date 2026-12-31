@@ -17,7 +17,7 @@ Copy the shape from `packages/cnpj-gen/pyproject.toml`. Required blocks:
 
 ```toml
 [project]
-name = "cnpj-gen"                 # PyPI distribution name (= folder name, except utils/br-utilities)
+name = "cnpj-gen"                 # PyPI distribution name (= folder name, except commons/br-utilities)
 dynamic = [ "version" ]
 description = "..."
 license = "MIT"
@@ -26,8 +26,8 @@ keywords = [ ... ]
 classifiers = [ ... ]             # include Python :: 3.10 … 3.14 classifiers
 requires-python = ">=3.10,<4.0"
 dependencies = [                  # runtime deps only — see dependencies.md
-  "cnpj-dv>=2.0.0,<2.1.0",
-  "lacus.utils>=1.0.0,<2.0.0",
+  "cnpj-dv>=3.0.0,<3.1.0",
+  "br-utils-commons>=1.0.0,<2.0.0",
 ]
 
   [[project.authors]]
@@ -70,7 +70,7 @@ Changes to `name`, `requires-python`, or runtime `dependencies` are **public API
 
 ### Dynamic version target
 
-`[tool.setuptools.dynamic.version].attr` points at `<import_namespace>.__version__`. For the two folders whose namespace differs from the folder, use the import namespace: `lacus.utils.__version__` and `br_utils.__version__`.
+`[tool.setuptools.dynamic.version].attr` points at `<import_namespace>.__version__`. For the two folders whose namespace differs from the folder, use the import namespace: `br_utils_commons.__version__` and `br_utils.__version__`.
 
 ## Build / clean commands
 
@@ -105,7 +105,7 @@ The `-v/--version` flag injects the version into `__version__` for the build (us
 | Concern | Path |
 | ------- | ---- |
 | Canonical leaf config | `packages/cnpj-gen/pyproject.toml` |
-| Foundation config (namespace pkg) | `packages/utils/pyproject.toml` |
+| Foundation config | `packages/commons/pyproject.toml` |
 | Build implementation | `scripts/build.py` |
 | Version injection | `scripts/version.py` |
 | Publish implementation | `scripts/publish.py` |

@@ -16,7 +16,7 @@ The `CHANGELOG.md` heading and the git tag prefix both use the **PyPI distributi
 | Folder | Heading / tag prefix |
 | ------ | -------------------- |
 | `cnpj-gen` (and most) | `cnpj-gen` |
-| `utils` | `lacus.utils` |
+| `commons` | `br-utils-commons` |
 | `br-utilities` | `br-utilities` |
 
 ## Step 1: Determine the latest released version

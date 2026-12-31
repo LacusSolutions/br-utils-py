@@ -17,7 +17,7 @@ shared scenario shapes (``describe_is_valid_method``, ``_create_inputs_set``,
 Dropped cases:
 - JS ``undefined`` input: Python has no ``undefined``; the ``None`` case already
   covers the nullish input (``actual_type`` ``"NoneType"`` via
-  ``lacus.utils.describe_type``).
+  ``br_utils_commons.describe_type``).
 - PHP native ``TypeError`` variants for ``true`` / ``false`` / ``INF`` / closure:
   PHP raises those from its ``string`` parameter declaration. Python mirrors the
   JS model and raises ``CpfValidatorInputTypeError`` for the same non-``str`` /

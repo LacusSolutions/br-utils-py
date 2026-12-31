@@ -12,8 +12,6 @@ Dropped cases:
   artifacts; not applicable to the Python package layout).
 - PHP ``CpfGeneratorVerifierDigitTest`` (internal verifier class; Python
   delegates to ``cpf-dv`` per ``AGENTS.md`` §9.2).
-- PHP external CPF validation via ``ExternalCpfValidator`` (replaced by
-  structural assertions from the JS suite: length, regex, uniqueness).
 - PHP prefix >9 digit ``InvalidArgumentException`` (JS truncates silently;
   canonical behavior per ``AGENTS.md`` §8 #6).
 """

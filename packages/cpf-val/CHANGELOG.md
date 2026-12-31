@@ -1,5 +1,12 @@
 # cpf-val
 
+## 3.0.0
+
+### BREAKING CHANGES
+
+- **Dependencies** — Replace `lacus.utils` with `br-utils-commons` for type descriptions in error messages; update imports to `br_utils_commons`.
+- **Dependency constraint** — Requires `cpf-dv>=3.0.0,<3.1.0`.
+
 ## 2.0.0
 
 ### 🎉 v2 at a glance 🎊

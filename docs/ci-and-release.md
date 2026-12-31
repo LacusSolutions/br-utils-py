@@ -31,7 +31,7 @@ Two reusable workflows run in parallel after discovery:
 | Lint | `.github/workflows/.lint.yml` | `packages × Python [3.10, 3.11, 3.12, 3.13, 3.14]` |
 | Test | `.github/workflows/.test.yml` | `packages × Python [3.10, 3.11, 3.12, 3.13, 3.14]` |
 
-The test workflow receives `api-url` (from the `BR_UTILS_API_URL` repo variable) and `api-token` (from the `BR_UTILS_API_TOKEN` secret) for suites that hit a remote validation API. Do not add new external-API test dependencies without maintainer approval.
+Do not add new external-API test dependencies without maintainer approval.
 
 ## Release workflow (`.github/workflows/release.yml`)
 
@@ -44,6 +44,10 @@ Steps:
 3. Validate git state: the tag `<pypi-name>@X.Y.Z` must not already exist, and a `<pkg>/main` branch must exist.
 4. Build and publish to PyPI (`python run build -v <version>` then `python run publish`).
 5. Create a GitHub Release with tag `<pypi-name>@X.Y.Z` (marked pre-release for `.dev`/`.alpha`/`.beta`/`.rc` versions).
+
+### Release order
+
+The release workflow publishes one package per run and does not check PyPI for dependency availability, so release dependencies before dependents: `commons` (`br-utils-commons`) first, then `*-dv` and `*-fmt`, then `*-gen` and `*-val`, then `cnpj-utils`/`cpf-utils`, and finally `br-utilities`. Each generator and validator pins its `-dv` package to the same major version (`cnpj-gen`/`cnpj-val` → `cnpj-dv`, `cpf-gen`/`cpf-val` → `cpf-dv`), so publish the `-dv` release before either dependent. Packages pinned to an unpublished dependency version cannot resolve from PyPI until that dependency is released.
 
 Releases are maintainer-driven. If you need to release a package, ask the maintainer.
 

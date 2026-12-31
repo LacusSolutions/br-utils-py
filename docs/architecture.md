@@ -14,7 +14,7 @@ The Python monorepo has **one current generation**: CPF and CNPJ are symmetric m
 | **Val** (validator) | `cpf-val`, `cnpj-val` | Main class + snake_case helper + Options |
 | **Fmt** (formatter) | `cpf-fmt`, `cnpj-fmt` | Main class + snake_case helper + Options |
 | **Gen** (generator) | `cpf-gen`, `cnpj-gen` | Main class + snake_case helper + Options |
-| **Foundation** | `utils` | Named functions/classes only; no aggregator |
+| **Foundation** | `commons` | Named functions/classes only; no aggregator |
 | **Aggregator** | `cpf-utils`, `cnpj-utils`, `br-utilities` | Facade class wrapping leaf packages |
 
 ## Import namespaces
@@ -24,7 +24,7 @@ Source lives under `src/<import_namespace>/`. The import namespace equals the Py
 | Folder | PyPI name | Import namespace | `src/` path |
 | ------ | --------- | ---------------- | ----------- |
 | `cnpj-gen` (and most) | `cnpj-gen` | `cnpj_gen` | `src/cnpj_gen/` |
-| `utils` | `lacus.utils` | `lacus.utils` | `src/lacus/utils/` |
+| `commons` | `br-utils-commons` | `br_utils_commons` | `src/br_utils_commons/` |
 | `br-utilities` | `br-utilities` | `br_utils` | `src/br_utils/` |
 
 ## Canonical `src/` layout
@@ -53,10 +53,10 @@ src/<ns>/
 
 > A package with no configurable options omits the `<domain>_<role>_options.py` module (and its `DEFAULT_*` constants). `cpf-val` is the current example: the CPF validator takes no options, unlike `cnpj-val`. See [Domain parity](domain-parity.md#intentional-divergences-not-bugs).
 
-### Foundation (`utils`)
+### Foundation (`commons`)
 
 ```
-src/lacus/utils/
+src/br_utils_commons/
   __init__.py
   describe_type.py
   generate_random_sequence.py
@@ -229,10 +229,10 @@ CnpjGeneratorOptionsInput: TypeAlias = CnpjGeneratorOptions | Mapping[str, Any] 
 ## Dependency direction
 
 ```
-utils → {cpf,cnpj}-dv → {cpf,cnpj}-{fmt,gen,val} → {cpf,cnpj}-utils → br-utilities
+commons → {cpf,cnpj}-dv → {cpf,cnpj}-{fmt,gen,val} → {cpf,cnpj}-utils → br-utilities
 ```
 
-Upstream packages must not import downstream ones. `utils` is a leaf with no internal deps. To inspect the live graph from `pyproject.toml` declarations, see [Dependencies](dependencies.md#inspecting-internal-dependencies).
+Upstream packages must not import downstream ones. `commons` is a leaf with no internal deps. To inspect the live graph from `pyproject.toml` declarations, see [Dependencies](dependencies.md#inspecting-internal-dependencies).
 
 ## Reference packages
 
@@ -242,7 +242,7 @@ Upstream packages must not import downstream ones. `utils` is a leaf with no int
 | Fmt | `cnpj-fmt` | `src/cnpj_fmt/cnpj_formatter.py`, `..._options.py`, `cnpj_fmt.py` |
 | Val | `cnpj-val` | `src/cnpj_val/cnpj_validator.py`, `..._options.py`, `types.py` |
 | Gen | `cnpj-gen` | `src/cnpj_gen/cnpj_generator.py`, `..._options.py`, `cnpj_gen.py` |
-| Foundation | `utils` | `src/lacus/utils/describe_type.py` |
+| Foundation | `commons` | `src/br_utils_commons/describe_type.py` |
 | Aggregator | `cnpj-utils` | `src/cnpj_utils/cnpj_utils.py` |
 | Top aggregator | `br-utilities` | `src/br_utils/br_utils.py`, `src/br_utils/cpf/`, `src/br_utils/cnpj/` |
 

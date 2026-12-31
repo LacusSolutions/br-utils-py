@@ -1,5 +1,11 @@
 # cpf-dv
 
+## 3.0.0
+
+### BREAKING CHANGES
+
+- **Dependencies** — Replace `lacus.utils` with `br-utils-commons` for type-error messages; update imports to `br_utils_commons`.
+
 ## 2.0.0
 
 ### 🎉 v2 at a glance 🎊

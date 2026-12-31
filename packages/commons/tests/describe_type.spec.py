@@ -1,4 +1,4 @@
-from lacus.utils import describe_type
+from br_utils_commons import describe_type
 
 
 def describe_describe_type():

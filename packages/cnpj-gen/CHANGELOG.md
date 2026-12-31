@@ -1,5 +1,12 @@
 # cnpj-gen
 
+## 3.0.0
+
+### BREAKING CHANGES
+
+- **Dependencies** — Replace `lacus.utils` with `br-utils-commons` for random sequences and type descriptions; update imports to `br_utils_commons`.
+- **Dependency constraint** — Requires `cnpj-dv>=3.0.0,<3.1.0`.
+
 ## 2.0.3
 
 ### Patch Changes

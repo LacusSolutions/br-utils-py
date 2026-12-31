@@ -1,7 +1,7 @@
 import re
 
 import pytest
-from lacus.utils import generate_random_sequence
+from br_utils_commons import generate_random_sequence
 
 
 def describe_generate_random_sequence():

@@ -26,7 +26,7 @@ A Python utility to generate valid CNPJ (Brazilian Business Tax ID) values.
 - ✅ **Formatting**: Option to return the standard formatted string (`00.000.000/0000-00`)
 - ✅ **Reusable generator**: `CnpjGenerator` class with default options and per-call overrides
 - ✅ **Type hints**: Built for Python 3.10+ with full type annotations
-- ✅ **Minimal dependencies**: Only internal packages `lacus.utils` and `cnpj-dv` for random sequence generation and check-digit calculation
+- ✅ **Minimal dependencies**: Only internal packages `br-utils-commons` and `cnpj-dv` for random sequence generation and check-digit calculation
 - ✅ **Error handling**: Specific type errors and exceptions for invalid options
 
 ## Installation

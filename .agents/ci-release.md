@@ -21,6 +21,7 @@ This harness documents CI and release workflow expectations for agents; details 
 - Before claiming any implementation task is done, validate locally with the commands below.
 - Workflow file changes are dev-only and do **not** require a CHANGELOG entry.
 - Edit `.github/workflows/*.yml` only when adding a job/check required by tooling, bumping a pinned action version (pinned by SHA) after developer approval, or fixing a broken step.
+- Release dependencies before dependents: `commons`, `*-dv`/`*-fmt`, `*-gen`/`*-val`, domain aggregators, then `br-utilities`. The release workflow publishes one package per run and does not verify PyPI dependency availability.
 
 ## Local validation commands
 

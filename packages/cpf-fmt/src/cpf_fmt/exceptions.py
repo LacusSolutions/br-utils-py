@@ -15,7 +15,7 @@ from __future__ import annotations
 from collections.abc import Sequence
 from typing import TYPE_CHECKING, Any
 
-from lacus.utils import describe_type
+from br_utils_commons import describe_type
 
 if TYPE_CHECKING:
     from .types import CpfInput

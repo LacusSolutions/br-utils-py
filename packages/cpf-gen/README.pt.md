@@ -10,7 +10,7 @@ Utilitário em Python para gerar CPFs válidos (Cadastro de Pessoa Física).
 - ✅ **Formatação**: Opção de retornar a string no formato padrão (`000.000.000-00`)
 - ✅ **Gerador reutilizável**: Classe `CpfGenerator` com opções padrão e sobrescritas por chamada
 - ✅ **Type hints**: Desenvolvido para Python 3.10+ com anotações de tipo completas
-- ✅ **Dependências mínimas**: Apenas pacotes internos `lacus.utils` e `cpf-dv` para geração de sequência aleatória e cálculo dos dígitos verificadores
+- ✅ **Dependências mínimas**: Apenas pacotes internos `br-utils-commons` e `cpf-dv` para geração de sequência aleatória e cálculo dos dígitos verificadores
 - ✅ **Tratamento de erros**: Erros de tipo e exceções específicas para opções inválidas
 
 ## Instalação

@@ -16,7 +16,7 @@ Utilitário em Python para calcular os dígitos verificadores de CNPJ (Cadastro 
 - ✅ **Avaliação lazy**: Dígitos verificadores são calculados apenas quando acessados (via propriedades)
 - ✅ **Cache**: Valores calculados são armazenados em cache para acessos subsequentes
 - ✅ **Anotações de tipo**: Construído com type hints para Python 3.10+
-- ✅ **Dependências mínimas**: Apenas [`lacus.utils`](https://pypi.org/project/lacus.utils)
+- ✅ **Dependências mínimas**: Apenas [`br-utils-commons`](https://pypi.org/project/br-utils-commons)
 - ✅ **Tratamento de erros**: Tipos específicos para tipo, tamanho e CNPJ inválido (semântica `TypeError` vs `Exception`)
 
 ## Instalação
@@ -147,7 +147,7 @@ O pacote calcula os dígitos verificadores com as regras oficiais brasileiras de
 ## Dependências
 
 - **Python**: >= 3.10, < 4.0
-- **[lacus.utils](https://pypi.org/project/lacus.utils)**: >= 1.0.0, < 2.0.0
+- **[br-utils-commons](https://pypi.org/project/br-utils-commons)**: >= 1.0.0, < 2.0.0
 
 ## Contribuição e suporte
 
