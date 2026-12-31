@@ -1,5 +1,11 @@
 # cpf-utils
 
+## 3.0.0
+
+### BREAKING CHANGES
+
+- **Dependencies** — Requires `cpf-fmt`, `cpf-gen`, and `cpf-val` `>=3.0.0,<3.1.0`.
+
 ## 2.0.0
 
 ### 🎉 v2 at a glance 🎊
