@@ -1,5 +1,11 @@
 # cnpj-utils
 
+## 3.0.0
+
+### BREAKING CHANGES
+
+- **Dependencies** — Requires `cnpj-fmt`, `cnpj-gen`, and `cnpj-val` `>=3.0.0,<3.1.0`.
+
 ## 2.0.2
 
 ### Patch Changes
