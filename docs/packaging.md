@@ -26,7 +26,7 @@ keywords = [ ... ]
 classifiers = [ ... ]             # include Python :: 3.10 … 3.14 classifiers
 requires-python = ">=3.10,<4.0"
 dependencies = [                  # runtime deps only — see dependencies.md
-  "cnpj-dv>=2.0.0,<2.1.0",
+  "cnpj-dv>=3.0.0,<3.1.0",
   "br-utils-commons>=1.0.0,<2.0.0",
 ]
 

@@ -47,7 +47,7 @@ Python packages depend on each other via published PyPI version constraints in `
 ```toml
 [project]
 dependencies = [
-  "cnpj-dv>=2.0.0,<2.1.0",
+  "cnpj-dv>=3.0.0,<3.1.0",
   "br-utils-commons>=1.0.0,<2.0.0",
 ]
 ```
