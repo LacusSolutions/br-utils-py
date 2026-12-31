@@ -33,9 +33,6 @@ jobs:
     with:
       packages: ${{ format('["{0}"]', inputs.package) }}
       python-versions: ${{ format('["{0}","{1}"]', vars.MIN_PYTHON_VERSION, vars.MAX_PYTHON_VERSION) }}
-      api-url: ${{ vars.BR_UTILS_API_URL }}
-    secrets:
-      api-token: ${{ secrets.BR_UTILS_API_TOKEN }}
 
   prepare-release:
     name: Prepare Release Notes

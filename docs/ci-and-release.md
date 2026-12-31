@@ -31,7 +31,7 @@ Two reusable workflows run in parallel after discovery:
 | Lint | `.github/workflows/.lint.yml` | `packages × Python [3.10, 3.11, 3.12, 3.13, 3.14]` |
 | Test | `.github/workflows/.test.yml` | `packages × Python [3.10, 3.11, 3.12, 3.13, 3.14]` |
 
-The test workflow receives `api-url` (from the `BR_UTILS_API_URL` repo variable) and `api-token` (from the `BR_UTILS_API_TOKEN` secret) for suites that hit a remote validation API. Do not add new external-API test dependencies without maintainer approval.
+Do not add new external-API test dependencies without maintainer approval.
 
 ## Release workflow (`.github/workflows/release.yml`)
 

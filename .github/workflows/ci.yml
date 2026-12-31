@@ -85,6 +85,3 @@ jobs:
     with:
       packages: ${{ needs.discover.outputs.test-packages }}
       python-versions: '["3.10", "3.11", "3.12", "3.13", "3.14"]'
-      api-url: ${{ vars.BR_UTILS_API_URL }}
-    secrets:
-      api-token: ${{ secrets.BR_UTILS_API_TOKEN }}
