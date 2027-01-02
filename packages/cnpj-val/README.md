@@ -176,7 +176,7 @@ cnpj_val(
 
 ### Errors & exceptions
 
-This package uses **TypeError** for invalid option/input types and **Exception** for invalid option values. Validation failures return `False`.
+This package uses **TypeError** for invalid option/input types and **Exception** for invalid option values. Validation failures return `False`. The classes are defined in [`br-utils-commons`](https://pypi.org/project/br-utils-commons/): `CnpjValidatorTypeError` extends `CnpjUtilsTypeError` (shared `BrUtilsTypeError` root) and `CnpjValidatorException` extends `CnpjUtilsException` (shared `BrUtilsException` root).
 
 - **Wrong input type** (not `str` or a sequence of `str`): **`CnpjValidatorInputTypeError`** — extends **`CnpjValidatorTypeError`** (extends built-in `TypeError`).
 - **Invalid option types when constructing or merging options**: **`CnpjValidatorOptionsTypeError`**.

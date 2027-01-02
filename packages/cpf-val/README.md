@@ -114,7 +114,7 @@ cpf_val(['123.456', '789-09'])  # True
 
 ### Errors & exceptions
 
-This package uses **TypeError** for invalid input types. Validation failures (wrong length, ineligible base such as repeated digits, invalid check digits) return `False` and do not throw.
+This package uses **TypeError** for invalid input types. Validation failures (wrong length, ineligible base such as repeated digits, invalid check digits) return `False` and do not throw. The classes are defined in [`br-utils-commons`](https://pypi.org/project/br-utils-commons/): `CpfValidatorTypeError` extends `CpfUtilsTypeError` (shared `BrUtilsTypeError` root) and `CpfValidatorException` extends `CpfUtilsException` (shared `BrUtilsException` root).
 
 - **Wrong input type** (not `str` or a sequence of `str`): **`CpfValidatorInputTypeError`** — extends **`CpfValidatorTypeError`** (extends built-in `TypeError`).
 - **`CpfValidatorException`**: base for non-type (business) errors; currently has no concrete subclass in this package.

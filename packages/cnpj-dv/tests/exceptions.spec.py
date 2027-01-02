@@ -12,6 +12,9 @@ Python decisions (see ``AGENTS.md`` §9):
 - Public attributes use ``snake_case`` to match the existing Python codebase.
 """
 
+from abc import ABC
+
+import br_utils_commons
 from cnpj_dv import (
     CnpjCheckDigitsException,
     CnpjCheckDigitsInputInvalidException,
@@ -234,4 +237,68 @@ def describe_cnpj_check_digits_input_invalid_exception():
 
             assert (
                 str(exception) == 'CNPJ input "1.2.3.4.5" is invalid. repeated digits'
+            )
+
+
+def describe_shared_exception_hierarchy():
+    def describe_cnpj_check_digits_type_error():
+        def it_extends_the_shared_type_error_roots():
+            assert issubclass(
+                CnpjCheckDigitsTypeError, br_utils_commons.CnpjUtilsTypeError
+            )
+            assert issubclass(
+                CnpjCheckDigitsTypeError, br_utils_commons.BrUtilsTypeError
+            )
+            assert issubclass(CnpjCheckDigitsTypeError, ABC)
+
+        def it_is_reexported_from_commons():
+            assert CnpjCheckDigitsTypeError is br_utils_commons.CnpjCheckDigitsTypeError
+
+    def describe_cnpj_check_digits_exception():
+        def it_extends_the_shared_exception_roots():
+            assert issubclass(
+                CnpjCheckDigitsException, br_utils_commons.CnpjUtilsException
+            )
+            assert issubclass(
+                CnpjCheckDigitsException, br_utils_commons.BrUtilsException
+            )
+            assert issubclass(CnpjCheckDigitsException, ABC)
+
+        def it_is_reexported_from_commons():
+            assert CnpjCheckDigitsException is br_utils_commons.CnpjCheckDigitsException
+
+    def describe_concrete_exceptions():
+        def it_extends_the_domain_roots():
+            assert issubclass(
+                CnpjCheckDigitsInputTypeError, br_utils_commons.CnpjUtilsTypeError
+            )
+            assert issubclass(
+                CnpjCheckDigitsInputLengthException, br_utils_commons.CnpjUtilsException
+            )
+            assert issubclass(
+                CnpjCheckDigitsInputInvalidException,
+                br_utils_commons.CnpjUtilsException,
+            )
+
+    def describe_exceptions_module():
+        def it_reexports_the_same_classes():
+            from cnpj_dv import exceptions as exceptions_module
+
+            assert (
+                exceptions_module.CnpjCheckDigitsTypeError is CnpjCheckDigitsTypeError
+            )
+            assert (
+                exceptions_module.CnpjCheckDigitsInputTypeError
+                is CnpjCheckDigitsInputTypeError
+            )
+            assert (
+                exceptions_module.CnpjCheckDigitsException is CnpjCheckDigitsException
+            )
+            assert (
+                exceptions_module.CnpjCheckDigitsInputLengthException
+                is CnpjCheckDigitsInputLengthException
+            )
+            assert (
+                exceptions_module.CnpjCheckDigitsInputInvalidException
+                is CnpjCheckDigitsInputInvalidException
             )

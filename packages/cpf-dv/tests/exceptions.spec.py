@@ -12,6 +12,9 @@ Python decisions (see ``AGENTS.md`` §8.4):
 - Public attributes use ``snake_case`` to match the existing Python codebase.
 """
 
+from abc import ABC
+
+import br_utils_commons
 from cpf_dv import (
     CpfCheckDigitsException,
     CpfCheckDigitsInputInvalidException,
@@ -217,3 +220,62 @@ def describe_cpf_check_digits_input_invalid_exception():
             )
 
             assert str(exception) == 'CPF input "1.2.3.4.5" is invalid. repeated digits'
+
+
+def describe_shared_exception_hierarchy():
+    def describe_cpf_check_digits_type_error():
+        def it_extends_the_shared_type_error_roots():
+            assert issubclass(
+                CpfCheckDigitsTypeError, br_utils_commons.CpfUtilsTypeError
+            )
+            assert issubclass(
+                CpfCheckDigitsTypeError, br_utils_commons.BrUtilsTypeError
+            )
+            assert issubclass(CpfCheckDigitsTypeError, ABC)
+
+        def it_is_reexported_from_commons():
+            assert CpfCheckDigitsTypeError is br_utils_commons.CpfCheckDigitsTypeError
+
+    def describe_cpf_check_digits_exception():
+        def it_extends_the_shared_exception_roots():
+            assert issubclass(
+                CpfCheckDigitsException, br_utils_commons.CpfUtilsException
+            )
+            assert issubclass(
+                CpfCheckDigitsException, br_utils_commons.BrUtilsException
+            )
+            assert issubclass(CpfCheckDigitsException, ABC)
+
+        def it_is_reexported_from_commons():
+            assert CpfCheckDigitsException is br_utils_commons.CpfCheckDigitsException
+
+    def describe_concrete_exceptions():
+        def it_extends_the_domain_roots():
+            assert issubclass(
+                CpfCheckDigitsInputTypeError, br_utils_commons.CpfUtilsTypeError
+            )
+            assert issubclass(
+                CpfCheckDigitsInputLengthException, br_utils_commons.CpfUtilsException
+            )
+            assert issubclass(
+                CpfCheckDigitsInputInvalidException, br_utils_commons.CpfUtilsException
+            )
+
+    def describe_exceptions_module():
+        def it_reexports_the_same_classes():
+            from cpf_dv import exceptions as exceptions_module
+
+            assert exceptions_module.CpfCheckDigitsTypeError is CpfCheckDigitsTypeError
+            assert (
+                exceptions_module.CpfCheckDigitsInputTypeError
+                is CpfCheckDigitsInputTypeError
+            )
+            assert exceptions_module.CpfCheckDigitsException is CpfCheckDigitsException
+            assert (
+                exceptions_module.CpfCheckDigitsInputLengthException
+                is CpfCheckDigitsInputLengthException
+            )
+            assert (
+                exceptions_module.CpfCheckDigitsInputInvalidException
+                is CpfCheckDigitsInputInvalidException
+            )

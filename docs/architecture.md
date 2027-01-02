@@ -35,7 +35,7 @@ Source lives under `src/<import_namespace>/`. The import namespace equals the Py
 src/<ns>/
   __init__.py                  # exports + __version__
   <domain>_check_digits.py     # Main class + LENGTH constants
-  exceptions.py                # Exception hierarchy
+  exceptions.py                # Re-exports exception classes from br_utils_commons
   types.py                     # Type aliases (e.g. CnpjInput)
 ```
 
@@ -47,7 +47,7 @@ src/<ns>/
   <domain>_<role>.py           # Main class  (e.g. cnpj_generator.py → CnpjGenerator)
   <domain>_<role>_options.py   # Options class + DEFAULT_* + LENGTH constants
   <ns>.py                      # snake_case helper (e.g. cnpj_gen.py → cnpj_gen())
-  exceptions.py                # Exception hierarchy
+  exceptions.py                # Re-exports exception classes from br_utils_commons
   types.py                     # Type aliases, Literals, TypedDicts
 ```
 
@@ -59,6 +59,7 @@ src/<ns>/
 src/br_utils_commons/
   __init__.py
   describe_type.py
+  exceptions.py                # Shared CPF/CNPJ exception hierarchy
   generate_random_sequence.py
   types.py
 ```
@@ -187,29 +188,31 @@ The packages distinguish **errors** (wrong type) from **exceptions** (right type
 
 | Error category | Handling |
 | -------------- | -------- |
-| **Type errors** (wrong Python type passed) | Always `raise` a subclass of the package's `*TypeError` (which extends the builtin `TypeError`) |
-| **Business-rule / value failures** (e.g. option out of range, invalid prefix) | `raise` a subclass of the package's `*Exception` (which extends the builtin `Exception`) |
+| **Type errors** (wrong Python type passed) | Always `raise` a subclass of the package's `*TypeError` (which extends `BrUtilsTypeError` in `br_utils_commons`, then the builtin `TypeError`) |
+| **Business-rule / value failures** (e.g. option out of range, invalid prefix) | `raise` a subclass of the package's `*Exception` (which extends `BrUtilsException` in `br_utils_commons`, then the builtin `Exception`) |
 | **Input length / normalization failure** (Fmt / Val) | Invoke the configured `on_fail` callback with `(value, exception)`; its return value is used as the result. The default `on_fail` returns an empty string and must never raise |
 
 ## `exceptions.py` structure
 
-Each package defines two abstract-ish base classes plus concrete subclasses:
+All exception classes are defined in `packages/commons/src/br_utils_commons/exceptions.py` and re-exported unchanged from each component package's `exceptions.py`. The hierarchy has two parallel roots (`BrUtilsException` and `BrUtilsTypeError`), CPF and CNPJ domain roots, and one abstract package base per component:
 
 ```python
-class CnpjGeneratorTypeError(TypeError):
-    """Base error for all cnpj-gen type-related errors."""
+class BrUtilsException(Exception, ABC):
+    """Base class for all BR Utils domain exceptions."""
 
-class CnpjGeneratorOptionsTypeError(CnpjGeneratorTypeError):
-    """Raised when a generator option has an invalid type."""
+class CnpjUtilsException(BrUtilsException, ABC):
+    """Base exception for all CNPJ-related BR Utils exceptions."""
 
-class CnpjGeneratorException(Exception):
+class CnpjGeneratorException(CnpjUtilsException, ABC):
     """Base exception for all cnpj-gen rule-related failures."""
 
 class CnpjGeneratorOptionPrefixInvalidException(CnpjGeneratorException):
     """Raised when the prefix option is invalid."""
 ```
 
-Each concrete subclass covers one specific failure and stores structured attributes (`actual_input`, `actual_type`, `expected_type`, `reason`, `expected_values`, etc.) for callers to inspect. Do not collapse multiple failure cases into one exception class.
+`BrUtilsTypeError`, `CnpjUtilsTypeError`, and `CpfUtilsTypeError` mirror the same tree for type errors. Base classes subclass `ABC` to document abstract intent without blocking construction; concrete subclasses keep their exact names, messages, attributes, and published import paths.
+
+Each concrete subclass covers one specific failure and stores structured attributes (`actual_input`, `actual_type`, `expected_type`, `reason`, `expected_values`, etc.) for callers to inspect. Do not collapse multiple failure cases into one exception class. New failure cases add classes under the package base in `br_utils_commons` and re-export them from the component package.
 
 ## `types.py`
 
@@ -238,11 +241,11 @@ Upstream packages must not import downstream ones. `commons` is a leaf with no i
 
 | Archetype | Canonical package | Files |
 | --------- | ----------------- | --------- |
-| DV | `cnpj-dv` | `src/cnpj_dv/cnpj_check_digits.py`, `src/cnpj_dv/exceptions.py` |
+| DV | `cnpj-dv` | `src/cnpj_dv/cnpj_check_digits.py` |
 | Fmt | `cnpj-fmt` | `src/cnpj_fmt/cnpj_formatter.py`, `..._options.py`, `cnpj_fmt.py` |
 | Val | `cnpj-val` | `src/cnpj_val/cnpj_validator.py`, `..._options.py`, `types.py` |
 | Gen | `cnpj-gen` | `src/cnpj_gen/cnpj_generator.py`, `..._options.py`, `cnpj_gen.py` |
-| Foundation | `commons` | `src/br_utils_commons/describe_type.py` |
+| Foundation | `commons` | `src/br_utils_commons/describe_type.py`, `exceptions.py` |
 | Aggregator | `cnpj-utils` | `src/cnpj_utils/cnpj_utils.py` |
 | Top aggregator | `br-utilities` | `src/br_utils/br_utils.py`, `src/br_utils/cpf/`, `src/br_utils/cnpj/` |
 

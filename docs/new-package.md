@@ -66,7 +66,7 @@ Follow [Architecture](architecture.md):
 
 - Choose the archetype layout (DV / Val / Fmt / Gen / Foundation / Aggregator).
 - Implement the main class with `__slots__` and `from __future__ import annotations`.
-- Write `exceptions.py` (base `*TypeError` + `*Exception` and concrete subclasses).
+- Add custom exception classes under the shared CPF/CNPJ roots in `br_utils_commons.exceptions`, then re-export them from the package's `exceptions.py` with the same `__all__`.
 - Write the snake_case helper for Val/Fmt/Gen.
 - Write `types.py` (`Literal`/`TypedDict`/`TypeAlias`).
 - Export the public API from `__init__.py` with sorted `__all__` and `__version__ = "0.0.0"`.

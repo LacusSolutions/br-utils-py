@@ -54,7 +54,7 @@ When a feature or fix is applied to one domain, verify the following in the coun
 
 - [ ] Same change in the main class if logic is symmetric
 - [ ] Same change in the options class if a new option is added (respecting divergences)
-- [ ] Same new exception class in `exceptions.py` if a new failure case is introduced
+- [ ] Same new exception class in `br_utils_commons.exceptions`, re-exported from the package `exceptions.py`, if a new failure case is introduced
 - [ ] Same `Raises:` section in docstrings per [Docstrings](docstrings.md)
 - [ ] Same spec cases per [Testing](testing.md)
 - [ ] Both packages in the CHANGELOG entries if user-facing per [Changelogs](changelogs.md)

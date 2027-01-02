@@ -19,7 +19,7 @@ Write and maintain docstrings for all exported and internal API symbols across `
 - Follow **PEP 257**. Use one-line summaries where sufficient; multi-line docstrings with a summary line, blank line, then body.
 - Do **not** narrate implementation steps or restate what the code obviously does. Document intent, behavior, constraints, and what can go wrong.
 - Tone: concise and user-facing, as if writing PyPI package documentation.
-- Follow the reference implementations: `packages/cnpj-gen/src/cnpj_gen/cnpj_generator.py`, `cnpj_generator_options.py`, `exceptions.py`, `types.py`.
+- Follow the reference implementations: `packages/cnpj-gen/src/cnpj_gen/cnpj_generator.py`, `cnpj_generator_options.py`, `types.py`, and `packages/commons/src/br_utils_commons/exceptions.py`.
 
 ## Before writing docstrings
 
@@ -48,7 +48,7 @@ Before applying this harness, check whether the target package defines `packages
 |---------|-------------------|
 | Class + method docstrings | `packages/cnpj-gen/src/cnpj_gen/cnpj_generator.py` |
 | Options class with attribute docstrings | `packages/cnpj-gen/src/cnpj_gen/cnpj_generator_options.py` |
-| Exception hierarchy docstrings | `packages/cnpj-gen/src/cnpj_gen/exceptions.py` |
+| Exception hierarchy docstrings | `packages/commons/src/br_utils_commons/exceptions.py` |
 | Type aliases + TypedDict | `packages/cnpj-gen/src/cnpj_gen/types.py` |
 | Doctest examples | `packages/commons/src/br_utils_commons/describe_type.py` |
 | Full guide | [Docstring guide](../docs/docstrings.md) |

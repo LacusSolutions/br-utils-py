@@ -12,6 +12,9 @@ Python decisions (see ``AGENTS.md`` §9):
 - Public attributes use ``snake_case`` to match the target Python API.
 """
 
+from abc import ABC
+
+import br_utils_commons
 from cnpj_val import (
     CnpjValidatorException,
     CnpjValidatorInputTypeError,
@@ -228,4 +231,66 @@ def describe_cnpj_validator_option_type_invalid_exception():
                 str(exception)
                 == 'CNPJ validator option "type" accepts only the following values: '
                 '"alphabetic", "alphanumeric", "numeric". Got "boolean".'
+            )
+
+
+def describe_shared_exception_hierarchy():
+    def describe_cnpj_validator_type_error():
+        def it_extends_the_shared_type_error_roots():
+            assert issubclass(
+                CnpjValidatorTypeError, br_utils_commons.CnpjUtilsTypeError
+            )
+            assert issubclass(CnpjValidatorTypeError, br_utils_commons.BrUtilsTypeError)
+            assert issubclass(CnpjValidatorTypeError, ABC)
+
+        def it_is_reexported_from_commons():
+            assert CnpjValidatorTypeError is br_utils_commons.CnpjValidatorTypeError
+
+    def describe_cnpj_validator_exception():
+        def it_extends_the_shared_exception_roots():
+            assert issubclass(
+                CnpjValidatorException, br_utils_commons.CnpjUtilsException
+            )
+            assert issubclass(CnpjValidatorException, br_utils_commons.BrUtilsException)
+            assert issubclass(CnpjValidatorException, ABC)
+
+        def it_is_reexported_from_commons():
+            assert CnpjValidatorException is br_utils_commons.CnpjValidatorException
+
+    def describe_concrete_exceptions():
+        def it_extends_the_package_base_and_domain_roots():
+            assert issubclass(CnpjValidatorInputTypeError, CnpjValidatorTypeError)
+            assert issubclass(CnpjValidatorOptionsTypeError, CnpjValidatorTypeError)
+            assert issubclass(
+                CnpjValidatorOptionTypeInvalidException,
+                CnpjValidatorException,
+            )
+            assert issubclass(
+                CnpjValidatorInputTypeError, br_utils_commons.CnpjUtilsTypeError
+            )
+            assert issubclass(
+                CnpjValidatorOptionsTypeError, br_utils_commons.CnpjUtilsTypeError
+            )
+            assert issubclass(
+                CnpjValidatorOptionTypeInvalidException,
+                br_utils_commons.CnpjUtilsException,
+            )
+
+    def describe_exceptions_module():
+        def it_reexports_the_same_classes():
+            from cnpj_val import exceptions as exceptions_module
+
+            assert exceptions_module.CnpjValidatorTypeError is CnpjValidatorTypeError
+            assert exceptions_module.CnpjValidatorException is CnpjValidatorException
+            assert (
+                exceptions_module.CnpjValidatorInputTypeError
+                is CnpjValidatorInputTypeError
+            )
+            assert (
+                exceptions_module.CnpjValidatorOptionsTypeError
+                is CnpjValidatorOptionsTypeError
+            )
+            assert (
+                exceptions_module.CnpjValidatorOptionTypeInvalidException
+                is CnpjValidatorOptionTypeInvalidException
             )

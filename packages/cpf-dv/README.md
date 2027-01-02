@@ -84,11 +84,11 @@ CpfCheckDigits(["054496519"])
 
 ### Errors & exceptions handling
 
-This package uses **TypeError vs Exception** semantics: *type errors* indicate incorrect API use (e.g. wrong type); *exceptions* indicate invalid or ineligible data (e.g. invalid length or business rules). You can catch specific classes or use the base classes.
+This package uses **TypeError vs Exception** semantics: *type errors* indicate incorrect API use (e.g. wrong type); *exceptions* indicate invalid or ineligible data (e.g. invalid length or business rules). You can catch specific classes or use the base classes. The classes are defined in [`br-utils-commons`](https://pypi.org/project/br-utils-commons/): `CpfCheckDigitsTypeError` extends `CpfUtilsTypeError` (shared root `BrUtilsTypeError`) and `CpfCheckDigitsException` extends `CpfUtilsException` (shared root `BrUtilsException`).
 
-- **CpfCheckDigitsTypeError** — base class for type errors; extends Python's `TypeError`
+- **CpfCheckDigitsTypeError** — base class for type errors; extends `CpfUtilsTypeError` (shared `BrUtilsTypeError` root)
 - **CpfCheckDigitsInputTypeError** — input is not `str` or `list[str]` (or list contains a non-string element)
-- **CpfCheckDigitsException** — base class for data/flow exceptions; extends `Exception`
+- **CpfCheckDigitsException** — base class for data/flow exceptions; extends `CpfUtilsException` (shared `BrUtilsException` root)
 - **CpfCheckDigitsInputLengthException** — sanitized length is not 9–11
 - **CpfCheckDigitsInputInvalidException** — first 9 digits are all identical (repeated-digit pattern)
 

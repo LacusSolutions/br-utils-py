@@ -208,7 +208,7 @@ Consulte [`cnpj-fmt`](./../cnpj-fmt/README.pt.md), [`cnpj-gen`](./../cnpj-gen/RE
 
 ### Erros e exceções
 
-`CnpjUtils` não define seus próprios tipos de exceção; propaga erros dos pacotes incluídos:
+`CnpjUtils` não define seus próprios tipos de exceção; propaga erros dos pacotes incluídos. Essas classes são definidas em [`br-utils-commons`](https://pypi.org/project/br-utils-commons/): classes `*TypeError` estendem `CnpjUtilsTypeError` / `BrUtilsTypeError` e classes `*Exception` estendem `CnpjUtilsException` / `BrUtilsException`, permitindo um único `except` para erros de CNPJ de formatador, gerador e validador.
 
 - **Formatação**: `CnpjFormatterInputTypeError`, `CnpjFormatterOptionsTypeError`, `CnpjFormatterOptionsHiddenRangeInvalidException`, `CnpjFormatterOptionsForbiddenKeyCharacterException` e classes relacionadas.
 - **Geração**: `CnpjGeneratorOptionsTypeError`, `CnpjGeneratorOptionPrefixInvalidException`, `CnpjGeneratorOptionTypeInvalidException` e classes relacionadas.

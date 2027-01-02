@@ -32,7 +32,7 @@ Use this harness when a change touches CPF packages and you need to determine wh
 
 - [ ] Same change in the main class if logic is symmetric
 - [ ] Same change in the options class if a new option is added (respecting divergences)
-- [ ] Same new exception class in `exceptions.py` if a new failure case is introduced
+- [ ] Same new exception class in `br_utils_commons.exceptions`, re-exported from the package `exceptions.py`, if a new failure case is introduced
 - [ ] Same `Raises:` section in docstrings per [docstring harness](docstrings.md)
 - [ ] Same spec cases per [unit-test harness](unit-tests.md)
 - [ ] Both packages in the CHANGELOG entries if user-facing per [changelog harness](changelogs.md)

@@ -182,8 +182,10 @@ cnpj_fmt(
 
 ### Erros e exceções
 
-- **Tipo de entrada incorreto** (não `str` nem sequência de `str`): **`CnpjFormatterInputTypeError`** — estende **`CnpjFormatterTypeError`** (estende `TypeError` nativo).
+- **Tipo de entrada incorreto** (não `str` nem sequência de `str`): **`CnpjFormatterInputTypeError`** — estende **`CnpjFormatterTypeError`** (estende `CnpjUtilsTypeError`, `BrUtilsTypeError` e `TypeError` nativo).
 - **Tipos ou valores de opção inválidos ao construir ou mesclar opções**: **`CnpjFormatterOptionsTypeError`**, **`CnpjFormatterOptionsHiddenRangeInvalidException`**, **`CnpjFormatterOptionsForbiddenKeyCharacterException`** — estendem **`CnpjFormatterTypeError`** ou **`CnpjFormatterException`** conforme o caso.
+
+As classes são definidas em [`br-utils-commons`](https://pypi.org/project/br-utils-commons/): `CnpjFormatterTypeError` estende `CnpjUtilsTypeError` e `CnpjFormatterException` estende `CnpjUtilsException`, ambas estendendo as raízes compartilhadas `BrUtilsTypeError` / `BrUtilsException`.
 
 Diferença de comprimento **não** lança exceção em `format()`; trate dentro de **`on_fail`**.
 

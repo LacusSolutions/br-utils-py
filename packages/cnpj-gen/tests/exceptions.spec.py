@@ -12,6 +12,9 @@ Python decisions (see ``AGENTS.md`` §8):
 - Public attributes use ``snake_case`` to match the target Python API.
 """
 
+from abc import ABC
+
+import br_utils_commons
 from cnpj_gen import (
     CnpjGeneratorException,
     CnpjGeneratorOptionPrefixInvalidException,
@@ -236,3 +239,69 @@ def describe_cnpj_generator_option_type_invalid_exception():
             )
 
             assert str(exception) == message
+
+
+def describe_shared_exception_hierarchy():
+    def describe_cnpj_generator_type_error():
+        def it_extends_the_shared_type_error_roots():
+            assert issubclass(
+                CnpjGeneratorTypeError, br_utils_commons.CnpjUtilsTypeError
+            )
+            assert issubclass(CnpjGeneratorTypeError, br_utils_commons.BrUtilsTypeError)
+            assert issubclass(CnpjGeneratorTypeError, ABC)
+
+        def it_is_reexported_from_commons():
+            assert CnpjGeneratorTypeError is br_utils_commons.CnpjGeneratorTypeError
+
+    def describe_cnpj_generator_exception():
+        def it_extends_the_shared_exception_roots():
+            assert issubclass(
+                CnpjGeneratorException, br_utils_commons.CnpjUtilsException
+            )
+            assert issubclass(CnpjGeneratorException, br_utils_commons.BrUtilsException)
+            assert issubclass(CnpjGeneratorException, ABC)
+
+        def it_is_reexported_from_commons():
+            assert CnpjGeneratorException is br_utils_commons.CnpjGeneratorException
+
+    def describe_concrete_exceptions():
+        def it_extends_the_package_base_and_domain_roots():
+            assert issubclass(CnpjGeneratorOptionsTypeError, CnpjGeneratorTypeError)
+            assert issubclass(
+                CnpjGeneratorOptionPrefixInvalidException,
+                CnpjGeneratorException,
+            )
+            assert issubclass(
+                CnpjGeneratorOptionTypeInvalidException,
+                CnpjGeneratorException,
+            )
+            assert issubclass(
+                CnpjGeneratorOptionsTypeError, br_utils_commons.CnpjUtilsTypeError
+            )
+            assert issubclass(
+                CnpjGeneratorOptionPrefixInvalidException,
+                br_utils_commons.CnpjUtilsException,
+            )
+            assert issubclass(
+                CnpjGeneratorOptionTypeInvalidException,
+                br_utils_commons.CnpjUtilsException,
+            )
+
+    def describe_exceptions_module():
+        def it_reexports_the_same_classes():
+            from cnpj_gen import exceptions as exceptions_module
+
+            assert exceptions_module.CnpjGeneratorTypeError is CnpjGeneratorTypeError
+            assert exceptions_module.CnpjGeneratorException is CnpjGeneratorException
+            assert (
+                exceptions_module.CnpjGeneratorOptionsTypeError
+                is CnpjGeneratorOptionsTypeError
+            )
+            assert (
+                exceptions_module.CnpjGeneratorOptionPrefixInvalidException
+                is CnpjGeneratorOptionPrefixInvalidException
+            )
+            assert (
+                exceptions_module.CnpjGeneratorOptionTypeInvalidException
+                is CnpjGeneratorOptionTypeInvalidException
+            )

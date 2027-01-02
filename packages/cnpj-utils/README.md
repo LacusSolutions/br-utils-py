@@ -221,7 +221,7 @@ See [`cnpj-fmt`](./../cnpj-fmt/README.md), [`cnpj-gen`](./../cnpj-gen/README.md)
 
 ### Errors & Exceptions
 
-`CnpjUtils` does not define its own exception types; it propagates errors from the bundled packages:
+`CnpjUtils` does not define its own exception types; it propagates errors from the bundled packages. Those classes are defined in [`br-utils-commons`](https://pypi.org/project/br-utils-commons/): `*TypeError` classes extend `CnpjUtilsTypeError` / `BrUtilsTypeError` and `*Exception` classes extend `CnpjUtilsException` / `BrUtilsException`, so one `except` catches CNPJ errors across formatter, generator, and validator.
 
 - **Formatting**: `CnpjFormatterInputTypeError`, `CnpjFormatterOptionsTypeError`, `CnpjFormatterOptionsHiddenRangeInvalidException`, `CnpjFormatterOptionsForbiddenKeyCharacterException`, and related classes.
 - **Generation**: `CnpjGeneratorOptionsTypeError`, `CnpjGeneratorOptionPrefixInvalidException`, `CnpjGeneratorOptionTypeInvalidException`, and related classes.

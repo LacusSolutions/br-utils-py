@@ -8,7 +8,7 @@ Write and maintain docstrings for all exported and internal API symbols across `
 - Follow **PEP 257**. Use one-line summaries where sufficient; multi-line docstrings with a summary line, blank line, then body.
 - Do **not** narrate implementation steps or restate what the code obviously does. Document intent, behavior, constraints, and what can go wrong.
 - Tone: concise and user-facing, as if writing PyPI package documentation.
-- Follow the reference implementations: `packages/cnpj-gen/src/cnpj_gen/cnpj_generator.py`, `cnpj_generator_options.py`, `exceptions.py`, `types.py`.
+- Follow the reference implementations: `packages/cnpj-gen/src/cnpj_gen/cnpj_generator.py`, `cnpj_generator_options.py`, `types.py`, and `packages/commons/src/br_utils_commons/exceptions.py`.
 
 ## Before writing docstrings
 
@@ -96,10 +96,11 @@ class CnpjGeneratorOptions:
 ## Exception class docstrings
 
 ```python
-class CnpjGeneratorTypeError(TypeError):
+class CnpjGeneratorTypeError(CnpjUtilsTypeError, ABC):
     """Base error for all ``cnpj-gen`` type-related errors.
 
-    Extends the builtin :class:`TypeError`. Stores ``actual_input``,
+    Extends :class:`CnpjUtilsTypeError` and serves as the base for all type
+    validation errors in the CNPJ generator. Stores ``actual_input``,
     ``actual_type``, and ``expected_type``.
     """
 
@@ -111,7 +112,7 @@ class CnpjGeneratorOptionPrefixInvalidException(CnpjGeneratorException):
     """
 ```
 
-Base classes explain the inheritance and which builtin they extend. Concrete subclasses document the specific failure they capture and the structured attributes they expose.
+Exception classes are defined in `packages/commons/src/br_utils_commons/exceptions.py`; component `exceptions.py` modules only re-export them. Base classes explain the inheritance from the shared domain and global roots. Concrete subclasses document the specific failure they capture and the structured attributes they expose.
 
 ## Type alias and TypedDict docstrings
 
@@ -160,6 +161,6 @@ class CnpjGeneratorOptionsType(TypedDict):
 | ------- | ----------------- |
 | Class + method docstrings | `packages/cnpj-gen/src/cnpj_gen/cnpj_generator.py` |
 | Options class with attribute docstrings | `packages/cnpj-gen/src/cnpj_gen/cnpj_generator_options.py` |
-| Exception hierarchy docstrings | `packages/cnpj-gen/src/cnpj_gen/exceptions.py` |
+| Exception hierarchy docstrings | `packages/commons/src/br_utils_commons/exceptions.py` |
 | Type aliases + TypedDict | `packages/cnpj-gen/src/cnpj_gen/types.py` |
 | Doctest examples | `packages/commons/src/br_utils_commons/describe_type.py` |

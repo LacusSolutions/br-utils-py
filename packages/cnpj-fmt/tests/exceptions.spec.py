@@ -12,6 +12,9 @@ Python decisions (see ``AGENTS.md`` §9):
 - Public attributes use ``snake_case`` to match the target Python API.
 """
 
+from abc import ABC
+
+import br_utils_commons
 from cnpj_fmt import (
     CnpjFormatterException,
     CnpjFormatterInputLengthException,
@@ -350,4 +353,87 @@ def describe_cnpj_formatter_options_forbidden_key_character_exception():
             assert (
                 str(exception)
                 == 'Value "å" for CNPJ formatting option "dot_key" contains disallowed characters ("å", "ë", "ï", "ð").'
+            )
+
+
+def describe_shared_exception_hierarchy():
+    def describe_cnpj_formatter_type_error():
+        def it_extends_the_shared_type_error_roots():
+            assert issubclass(
+                CnpjFormatterTypeError, br_utils_commons.CnpjUtilsTypeError
+            )
+            assert issubclass(CnpjFormatterTypeError, br_utils_commons.BrUtilsTypeError)
+            assert issubclass(CnpjFormatterTypeError, ABC)
+
+        def it_is_reexported_from_commons():
+            assert CnpjFormatterTypeError is br_utils_commons.CnpjFormatterTypeError
+
+    def describe_cnpj_formatter_exception():
+        def it_extends_the_shared_exception_roots():
+            assert issubclass(
+                CnpjFormatterException, br_utils_commons.CnpjUtilsException
+            )
+            assert issubclass(CnpjFormatterException, br_utils_commons.BrUtilsException)
+            assert issubclass(CnpjFormatterException, ABC)
+
+        def it_is_reexported_from_commons():
+            assert CnpjFormatterException is br_utils_commons.CnpjFormatterException
+
+    def describe_concrete_exceptions():
+        def it_extends_the_package_base_and_domain_roots():
+            assert issubclass(CnpjFormatterInputTypeError, CnpjFormatterTypeError)
+            assert issubclass(CnpjFormatterOptionsTypeError, CnpjFormatterTypeError)
+            assert issubclass(CnpjFormatterInputLengthException, CnpjFormatterException)
+            assert issubclass(
+                CnpjFormatterOptionsHiddenRangeInvalidException,
+                CnpjFormatterException,
+            )
+            assert issubclass(
+                CnpjFormatterOptionsForbiddenKeyCharacterException,
+                CnpjFormatterException,
+            )
+            assert issubclass(
+                CnpjFormatterInputTypeError, br_utils_commons.CnpjUtilsTypeError
+            )
+            assert issubclass(
+                CnpjFormatterOptionsTypeError, br_utils_commons.CnpjUtilsTypeError
+            )
+            assert issubclass(
+                CnpjFormatterInputLengthException,
+                br_utils_commons.CnpjUtilsException,
+            )
+            assert issubclass(
+                CnpjFormatterOptionsHiddenRangeInvalidException,
+                br_utils_commons.CnpjUtilsException,
+            )
+            assert issubclass(
+                CnpjFormatterOptionsForbiddenKeyCharacterException,
+                br_utils_commons.CnpjUtilsException,
+            )
+
+    def describe_exceptions_module():
+        def it_reexports_the_same_classes():
+            from cnpj_fmt import exceptions as exceptions_module
+
+            assert exceptions_module.CnpjFormatterTypeError is CnpjFormatterTypeError
+            assert exceptions_module.CnpjFormatterException is CnpjFormatterException
+            assert (
+                exceptions_module.CnpjFormatterInputTypeError
+                is CnpjFormatterInputTypeError
+            )
+            assert (
+                exceptions_module.CnpjFormatterOptionsTypeError
+                is CnpjFormatterOptionsTypeError
+            )
+            assert (
+                exceptions_module.CnpjFormatterInputLengthException
+                is CnpjFormatterInputLengthException
+            )
+            assert (
+                exceptions_module.CnpjFormatterOptionsHiddenRangeInvalidException
+                is CnpjFormatterOptionsHiddenRangeInvalidException
+            )
+            assert (
+                exceptions_module.CnpjFormatterOptionsForbiddenKeyCharacterException
+                is CnpjFormatterOptionsForbiddenKeyCharacterException
             )

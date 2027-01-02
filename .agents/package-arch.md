@@ -36,7 +36,7 @@ The Python monorepo has **one current generation**: CPF and CNPJ are symmetric m
 - [ ] snake_case helper present for Val/Fmt/Gen; class is the primary entry point for DV
 - [ ] Options are classes with property setters (not dataclasses); defaults as `DEFAULT_*` constants
 - [ ] Type errors raise `*TypeError`; value failures raise `*Exception`; length/normalization failures use `on_fail`
-- [ ] `exceptions.py` defines base + concrete subclasses with structured attributes
+- [ ] `exceptions.py` re-exports exception classes defined in `br_utils_commons.exceptions` with structured attributes
 - [ ] `types.py` holds `Literal`/`TypedDict`/`TypeAlias` definitions
 - [ ] Docstrings on all exported symbols per [docstring harness](docstrings.md)
 - [ ] Tests per [unit-test harness](unit-tests.md)

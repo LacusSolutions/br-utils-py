@@ -101,7 +101,7 @@ cpf_val(['123.456', '789-09'])  # True
 
 ### Erros e exceções
 
-Este pacote usa **TypeError** para tipos de entrada inválidos. Falhas de validação (comprimento incorreto, base inelegível como dígitos repetidos, dígitos verificadores inválidos) retornam `False` e não lançam exceção.
+Este pacote usa **TypeError** para tipos de entrada inválidos. Falhas de validação (comprimento incorreto, base inelegível como dígitos repetidos, dígitos verificadores inválidos) retornam `False` e não lançam exceção. As classes são definidas em [`br-utils-commons`](https://pypi.org/project/br-utils-commons/): `CpfValidatorTypeError` estende `CpfUtilsTypeError` (raiz compartilhada `BrUtilsTypeError`) e `CpfValidatorException` estende `CpfUtilsException` (raiz compartilhada `BrUtilsException`).
 
 - **Tipo de entrada incorreto** (não `str` nem sequência de `str`): **`CpfValidatorInputTypeError`** — estende **`CpfValidatorTypeError`** (estende `TypeError` nativo).
 - **`CpfValidatorException`**: base para erros de regra de negócio (não relacionados a tipo); atualmente sem subclasse concreta neste pacote.

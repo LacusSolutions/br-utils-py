@@ -163,7 +163,7 @@ cnpj_val(
 
 ### Erros e exceções
 
-Este pacote usa **TypeError** para tipos inválidos de opção/entrada e **Exception** para valores inválidos de opção. Falhas de validação retornam `False`.
+Este pacote usa **TypeError** para tipos inválidos de opção/entrada e **Exception** para valores inválidos de opção. Falhas de validação retornam `False`. As classes são definidas em [`br-utils-commons`](https://pypi.org/project/br-utils-commons/): `CnpjValidatorTypeError` estende `CnpjUtilsTypeError` (raiz compartilhada `BrUtilsTypeError`) e `CnpjValidatorException` estende `CnpjUtilsException` (raiz compartilhada `BrUtilsException`).
 
 - **Tipo de entrada incorreto** (não `str` nem sequência de `str`): **`CnpjValidatorInputTypeError`** — estende **`CnpjValidatorTypeError`** (estende `TypeError` nativo).
 - **Tipos de opção inválidos ao construir ou mesclar opções**: **`CnpjValidatorOptionsTypeError`**.

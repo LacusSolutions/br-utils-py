@@ -6,6 +6,10 @@
 
 - **Dependencies** — Requires `cnpj-fmt`, `cnpj-gen`, and `cnpj-val` `>=3.0.0,<3.1.0`.
 
+### Improvements
+
+- **Shared error hierarchy** — Re-exported exception classes now extend the shared `BrUtilsTypeError` / `BrUtilsException` roots from `br_utils_commons`.
+
 ## 2.0.2
 
 ### Patch Changes
