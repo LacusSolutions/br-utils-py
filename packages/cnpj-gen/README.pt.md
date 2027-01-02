@@ -139,7 +139,7 @@ options.all      # snapshot imutável e superficial das opções atuais
 
 ### Erros e exceções
 
-Este pacote usa subclasses de **TypeError** para tipos de opção inválidos e subclasses de **Exception** para valores de opção inválidos (`prefix` ou `type`). Você pode capturar classes específicas ou os tipos base.
+Este pacote usa subclasses de **TypeError** para tipos de opção inválidos e subclasses de **Exception** para valores de opção inválidos (`prefix` ou `type`). Você pode capturar classes específicas ou os tipos base. As classes são definidas em [`br-utils-commons`](https://pypi.org/project/br-utils-commons/): `CnpjGeneratorTypeError` estende `CnpjUtilsTypeError` (raiz compartilhada `BrUtilsTypeError`) e `CnpjGeneratorException` estende `CnpjUtilsException` (raiz compartilhada `BrUtilsException`).
 
 - **CnpjGeneratorTypeError** — base para erros de tipo de opção
 - **CnpjGeneratorOptionsTypeError** — uma opção tem o tipo errado (ex.: `prefix` não é string)

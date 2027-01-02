@@ -7,6 +7,10 @@
 - **Dependencies** — Replace `lacus.utils` with `br-utils-commons` for type descriptions in error messages; update imports to `br_utils_commons`.
 - **Dependency constraint** — Requires `cnpj-dv>=3.0.0,<3.1.0`.
 
+### Improvements
+
+- **Shared error hierarchy** — `CnpjValidator*` exception classes now extend the shared `BrUtilsTypeError` / `BrUtilsException` tree in `br_utils_commons` with unchanged import paths, messages, and attributes.
+
 ## 2.0.2
 
 ### Patch Changes

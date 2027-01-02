@@ -7,6 +7,10 @@
 - **Dependencies** — Replace `lacus.utils` with `br-utils-commons` for random sequences and type descriptions; update imports to `br_utils_commons`.
 - **Dependency constraint** — Requires `cpf-dv>=3.0.0,<3.1.0`.
 
+### Improvements
+
+- **Shared error hierarchy** — `CpfGenerator*` exception classes now extend the shared `BrUtilsTypeError` / `BrUtilsException` tree in `br_utils_commons` with unchanged import paths, messages, and attributes.
+
 ## 2.0.0
 
 ### 🎉 v2 at a glance 🎊

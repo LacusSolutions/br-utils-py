@@ -13,6 +13,9 @@ Python decisions (see ``AGENTS.md`` §8):
 - Public attributes use ``snake_case`` to match the target Python API.
 """
 
+from abc import ABC
+
+import br_utils_commons
 from cpf_gen import (
     CpfGeneratorException,
     CpfGeneratorOptionPrefixInvalidException,
@@ -181,4 +184,54 @@ def describe_cpf_generator_option_prefix_invalid_exception():
             assert (
                 str(exception)
                 == 'CPF generator option "prefix" with value "1.2.3.4.5" is invalid. repeated digits'
+            )
+
+
+def describe_shared_exception_hierarchy():
+    def describe_cpf_generator_type_error():
+        def it_extends_the_shared_type_error_roots():
+            assert issubclass(CpfGeneratorTypeError, br_utils_commons.CpfUtilsTypeError)
+            assert issubclass(CpfGeneratorTypeError, br_utils_commons.BrUtilsTypeError)
+            assert issubclass(CpfGeneratorTypeError, ABC)
+
+        def it_is_reexported_from_commons():
+            assert CpfGeneratorTypeError is br_utils_commons.CpfGeneratorTypeError
+
+    def describe_cpf_generator_exception():
+        def it_extends_the_shared_exception_roots():
+            assert issubclass(CpfGeneratorException, br_utils_commons.CpfUtilsException)
+            assert issubclass(CpfGeneratorException, br_utils_commons.BrUtilsException)
+            assert issubclass(CpfGeneratorException, ABC)
+
+        def it_is_reexported_from_commons():
+            assert CpfGeneratorException is br_utils_commons.CpfGeneratorException
+
+    def describe_concrete_exceptions():
+        def it_extends_the_package_base_and_domain_roots():
+            assert issubclass(CpfGeneratorOptionsTypeError, CpfGeneratorTypeError)
+            assert issubclass(
+                CpfGeneratorOptionPrefixInvalidException,
+                CpfGeneratorException,
+            )
+            assert issubclass(
+                CpfGeneratorOptionsTypeError, br_utils_commons.CpfUtilsTypeError
+            )
+            assert issubclass(
+                CpfGeneratorOptionPrefixInvalidException,
+                br_utils_commons.CpfUtilsException,
+            )
+
+    def describe_exceptions_module():
+        def it_reexports_the_same_classes():
+            from cpf_gen import exceptions as exceptions_module
+
+            assert exceptions_module.CpfGeneratorTypeError is CpfGeneratorTypeError
+            assert exceptions_module.CpfGeneratorException is CpfGeneratorException
+            assert (
+                exceptions_module.CpfGeneratorOptionsTypeError
+                is CpfGeneratorOptionsTypeError
+            )
+            assert (
+                exceptions_module.CpfGeneratorOptionPrefixInvalidException
+                is CpfGeneratorOptionPrefixInvalidException
             )

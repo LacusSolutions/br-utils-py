@@ -175,8 +175,10 @@ cpf_fmt(
 
 ### Erros e exceções
 
-- **Tipo de entrada incorreto** (não `str` nem sequência de `str`): **`CpfFormatterInputTypeError`** — estende **`CpfFormatterTypeError`** (estende `TypeError` nativo).
+- **Tipo de entrada incorreto** (não `str` nem sequência de `str`): **`CpfFormatterInputTypeError`** — estende **`CpfFormatterTypeError`** (estende `CpfUtilsTypeError`, `BrUtilsTypeError` e `TypeError` nativo).
 - **Tipos ou valores de opção inválidos ao construir ou mesclar opções**: **`CpfFormatterOptionsTypeError`**, **`CpfFormatterOptionsHiddenRangeInvalidException`**, **`CpfFormatterOptionsForbiddenKeyCharacterException`** — estendem **`CpfFormatterTypeError`** ou **`CpfFormatterException`** conforme o caso.
+
+As classes são definidas em [`br-utils-commons`](https://pypi.org/project/br-utils-commons/): `CpfFormatterTypeError` estende `CpfUtilsTypeError` e `CpfFormatterException` estende `CpfUtilsException`, ambas estendendo as raízes compartilhadas `BrUtilsTypeError` / `BrUtilsException`.
 
 Diferença de comprimento **não** lança exceção em `format()`; trate dentro de **`on_fail`**.
 

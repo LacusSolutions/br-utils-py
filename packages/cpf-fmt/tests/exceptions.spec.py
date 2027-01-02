@@ -11,6 +11,9 @@ Python decisions (see ``AGENTS.md`` §8):
 - Public attributes use ``snake_case`` to match the target Python API.
 """
 
+from abc import ABC
+
+import br_utils_commons
 from cpf_fmt import (
     CpfFormatterException,
     CpfFormatterInputLengthException,
@@ -349,4 +352,83 @@ def describe_cpf_formatter_options_forbidden_key_character_exception():
             assert (
                 str(exception)
                 == 'Value "å" for CPF formatting option "dot_key" contains disallowed characters ("å", "ë", "ï", "ð").'
+            )
+
+
+def describe_shared_exception_hierarchy():
+    def describe_cpf_formatter_type_error():
+        def it_extends_the_shared_type_error_roots():
+            assert issubclass(CpfFormatterTypeError, br_utils_commons.CpfUtilsTypeError)
+            assert issubclass(CpfFormatterTypeError, br_utils_commons.BrUtilsTypeError)
+            assert issubclass(CpfFormatterTypeError, ABC)
+
+        def it_is_reexported_from_commons():
+            assert CpfFormatterTypeError is br_utils_commons.CpfFormatterTypeError
+
+    def describe_cpf_formatter_exception():
+        def it_extends_the_shared_exception_roots():
+            assert issubclass(CpfFormatterException, br_utils_commons.CpfUtilsException)
+            assert issubclass(CpfFormatterException, br_utils_commons.BrUtilsException)
+            assert issubclass(CpfFormatterException, ABC)
+
+        def it_is_reexported_from_commons():
+            assert CpfFormatterException is br_utils_commons.CpfFormatterException
+
+    def describe_concrete_exceptions():
+        def it_extends_the_package_base_and_domain_roots():
+            assert issubclass(CpfFormatterInputTypeError, CpfFormatterTypeError)
+            assert issubclass(CpfFormatterOptionsTypeError, CpfFormatterTypeError)
+            assert issubclass(CpfFormatterInputLengthException, CpfFormatterException)
+            assert issubclass(
+                CpfFormatterOptionsHiddenRangeInvalidException,
+                CpfFormatterException,
+            )
+            assert issubclass(
+                CpfFormatterOptionsForbiddenKeyCharacterException,
+                CpfFormatterException,
+            )
+            assert issubclass(
+                CpfFormatterInputTypeError, br_utils_commons.CpfUtilsTypeError
+            )
+            assert issubclass(
+                CpfFormatterOptionsTypeError, br_utils_commons.CpfUtilsTypeError
+            )
+            assert issubclass(
+                CpfFormatterInputLengthException,
+                br_utils_commons.CpfUtilsException,
+            )
+            assert issubclass(
+                CpfFormatterOptionsHiddenRangeInvalidException,
+                br_utils_commons.CpfUtilsException,
+            )
+            assert issubclass(
+                CpfFormatterOptionsForbiddenKeyCharacterException,
+                br_utils_commons.CpfUtilsException,
+            )
+
+    def describe_exceptions_module():
+        def it_reexports_the_same_classes():
+            from cpf_fmt import exceptions as exceptions_module
+
+            assert exceptions_module.CpfFormatterTypeError is CpfFormatterTypeError
+            assert exceptions_module.CpfFormatterException is CpfFormatterException
+            assert (
+                exceptions_module.CpfFormatterInputTypeError
+                is CpfFormatterInputTypeError
+            )
+            assert (
+                exceptions_module.CpfFormatterOptionsTypeError
+                is CpfFormatterOptionsTypeError
+            )
+            assert (
+                exceptions_module.CpfFormatterInputLengthException
+                is CpfFormatterInputLengthException
+            )
+            assert (
+                exceptions_module.CpfFormatterOptionsHiddenRangeInvalidException
+                is CpfFormatterOptionsHiddenRangeInvalidException
+            )
+            assert (
+                exceptions_module.CpfFormatterOptionsForbiddenKeyCharacterException
+                is CpfFormatterOptionsForbiddenKeyCharacterException
             )

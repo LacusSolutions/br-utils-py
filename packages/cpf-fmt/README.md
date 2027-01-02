@@ -188,8 +188,10 @@ cpf_fmt(
 
 ### Errors & exceptions
 
-- **Wrong input type** (not `str` or a sequence of `str`): **`CpfFormatterInputTypeError`** — extends **`CpfFormatterTypeError`** (extends built-in `TypeError`).
+- **Wrong input type** (not `str` or a sequence of `str`): **`CpfFormatterInputTypeError`** — extends **`CpfFormatterTypeError`** (extends `CpfUtilsTypeError`, `BrUtilsTypeError`, and built-in `TypeError`).
 - **Invalid option types or values when constructing or merging options**: **`CpfFormatterOptionsTypeError`**, **`CpfFormatterOptionsHiddenRangeInvalidException`**, **`CpfFormatterOptionsForbiddenKeyCharacterException`** — extend **`CpfFormatterTypeError`** or **`CpfFormatterException`** as appropriate.
+
+The classes are defined in [`br-utils-commons`](https://pypi.org/project/br-utils-commons/): `CpfFormatterTypeError` extends `CpfUtilsTypeError` and `CpfFormatterException` extends `CpfUtilsException`, both extending the shared `BrUtilsTypeError` / `BrUtilsException` roots.
 
 Length mismatch does **not** throw from `format()`; handle it inside **`on_fail`**.
 

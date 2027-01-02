@@ -143,7 +143,7 @@ options.all      # immutable shallow snapshot of current options
 
 ### Errors & Exceptions
 
-This package uses **TypeError** subclasses for invalid option types and **Exception** subclasses for invalid option values (e.g. `prefix`). You can catch specific classes or the base types.
+This package uses **TypeError** subclasses for invalid option types and **Exception** subclasses for invalid option values (e.g. `prefix`). You can catch specific classes or the base types. The classes are defined in [`br-utils-commons`](https://pypi.org/project/br-utils-commons/): `CpfGeneratorTypeError` extends `CpfUtilsTypeError` (shared `BrUtilsTypeError` root) and `CpfGeneratorException` extends `CpfUtilsException` (shared `BrUtilsException` root).
 
 - **CpfGeneratorTypeError** — base for option type errors
 - **CpfGeneratorOptionsTypeError** — an option has the wrong type (e.g. `prefix` not a string)

@@ -475,7 +475,7 @@ cnpj_val('98.765.432/0001-98')   # True
 
 ### Erros e exceções
 
-`BrUtils` não define seus próprios tipos de exceção; propaga erros dos pacotes empacotados:
+`BrUtils` não define seus próprios tipos de exceção; propaga erros dos pacotes empacotados. Essas classes são definidas em [`br-utils-commons`](https://pypi.org/project/br-utils-commons/): capture exceções de CNPJ ou CPF juntas com a raiz compartilhada `BrUtilsException`, ou erros de tipo com `BrUtilsTypeError`:
 
 - **Formatação de CPF**: `CpfFormatterInputTypeError`, `CpfFormatterOptionsTypeError`, `CpfFormatterOptionsHiddenRangeInvalidException`, `CpfFormatterOptionsForbiddenKeyCharacterException` e classes relacionadas.
 - **Geração de CPF**: `CpfGeneratorOptionsTypeError`, `CpfGeneratorOptionPrefixInvalidException` e classes relacionadas.

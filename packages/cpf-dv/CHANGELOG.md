@@ -6,6 +6,10 @@
 
 - **Dependencies** — Replace `lacus.utils` with `br-utils-commons` for type-error messages; update imports to `br_utils_commons`.
 
+### Improvements
+
+- **Shared error hierarchy** — `CpfCheckDigits*` exception classes now extend the shared `BrUtilsTypeError` / `BrUtilsException` tree in `br_utils_commons` with unchanged import paths, messages, and attributes.
+
 ## 2.0.0
 
 ### 🎉 v2 at a glance 🎊

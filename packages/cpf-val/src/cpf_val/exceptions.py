@@ -1,59 +1,18 @@
-"""Exception hierarchy for the ``cpf_val`` package."""
+"""Exception hierarchy for the ``cpf_val`` package.
 
-from __future__ import annotations
+This module re-exports the ``cpf_val`` exception classes defined in
+:mod:`br_utils_commons.exceptions`. The package bases extend
+:class:`~br_utils_commons.CpfUtilsTypeError` and
+:class:`~br_utils_commons.CpfUtilsException`, which extend the shared
+:class:`~br_utils_commons.BrUtilsTypeError` and
+:class:`~br_utils_commons.BrUtilsException` roots.
+"""
 
-from typing import Any
-
-from br_utils_commons import describe_type
-
-
-class CpfValidatorTypeError(TypeError):
-    """Base error class for all ``cpf-val`` type-related errors.
-
-    This base class extends the native :class:`TypeError` and serves as the
-    base for all type validation errors in the CPF validator.
-    """
-
-    def __init__(
-        self,
-        actual_input: Any,
-        actual_type: str,
-        expected_type: str,
-        message: str,
-    ) -> None:
-        super().__init__(message)
-        self.actual_input = actual_input
-        self.actual_type = actual_type
-        self.expected_type = expected_type
-
-
-class CpfValidatorInputTypeError(CpfValidatorTypeError):
-    """Error raised when the CPF validator input has an invalid type.
-
-    The input must match :data:`~cpf_val.types.CpfInput`. The error message
-    includes both the actual input type and the expected type.
-    """
-
-    def __init__(self, actual_input: Any, expected_type: str) -> None:
-        actual_type = describe_type(actual_input)
-        super().__init__(
-            actual_input,
-            actual_type,
-            expected_type,
-            f"CPF input must be of type {expected_type}. Got {actual_type}.",
-        )
-
-
-class CpfValidatorException(Exception):
-    """Base exception for all ``cpf-val`` rules-related errors.
-
-    This base class extends the native :class:`Exception` and serves as the
-    base for all non-type-related errors in
-    :class:`~cpf_val.cpf_validator.CpfValidator` and its dependencies. It is
-    suitable for validation errors, range errors, and other business logic
-    exceptions that are not strictly type-related.
-    """
-
+from br_utils_commons import (
+    CpfValidatorException,
+    CpfValidatorInputTypeError,
+    CpfValidatorTypeError,
+)
 
 __all__ = [
     "CpfValidatorException",

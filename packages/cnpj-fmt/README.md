@@ -196,8 +196,10 @@ cnpj_fmt(
 
 ### Errors & exceptions
 
-- **Wrong input type** (not `str` or a sequence of `str`): **`CnpjFormatterInputTypeError`** — extends **`CnpjFormatterTypeError`** (extends built-in `TypeError`).
+- **Wrong input type** (not `str` or a sequence of `str`): **`CnpjFormatterInputTypeError`** — extends **`CnpjFormatterTypeError`** (extends `CnpjUtilsTypeError`, `BrUtilsTypeError`, and built-in `TypeError`).
 - **Invalid option types or values when constructing or merging options**: **`CnpjFormatterOptionsTypeError`**, **`CnpjFormatterOptionsHiddenRangeInvalidException`**, **`CnpjFormatterOptionsForbiddenKeyCharacterException`** — extend **`CnpjFormatterTypeError`** or **`CnpjFormatterException`** as appropriate.
+
+The classes are defined in [`br-utils-commons`](https://pypi.org/project/br-utils-commons/): `CnpjFormatterTypeError` extends `CnpjUtilsTypeError` and `CnpjFormatterException` extends `CnpjUtilsException`, both extending the shared `BrUtilsTypeError` / `BrUtilsException` roots.
 
 Length mismatch does **not** throw from `format()`; handle it inside **`on_fail`**.
 

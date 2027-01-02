@@ -18,6 +18,9 @@ Python decisions (see ``AGENTS.md`` §9):
 - Public attributes use ``snake_case`` to match the target Python API.
 """
 
+from abc import ABC
+
+import br_utils_commons
 from cpf_val import (
     CpfValidatorException,
     CpfValidatorInputTypeError,
@@ -128,3 +131,41 @@ def describe_cpf_validator_exception():
             exception = _TestException("some error")
 
             assert str(exception) == "some error"
+
+
+def describe_shared_exception_hierarchy():
+    def describe_cpf_validator_type_error():
+        def it_extends_the_shared_type_error_roots():
+            assert issubclass(CpfValidatorTypeError, br_utils_commons.CpfUtilsTypeError)
+            assert issubclass(CpfValidatorTypeError, br_utils_commons.BrUtilsTypeError)
+            assert issubclass(CpfValidatorTypeError, ABC)
+
+        def it_is_reexported_from_commons():
+            assert CpfValidatorTypeError is br_utils_commons.CpfValidatorTypeError
+
+    def describe_cpf_validator_exception():
+        def it_extends_the_shared_exception_roots():
+            assert issubclass(CpfValidatorException, br_utils_commons.CpfUtilsException)
+            assert issubclass(CpfValidatorException, br_utils_commons.BrUtilsException)
+            assert issubclass(CpfValidatorException, ABC)
+
+        def it_is_reexported_from_commons():
+            assert CpfValidatorException is br_utils_commons.CpfValidatorException
+
+    def describe_concrete_exceptions():
+        def it_extends_the_package_base_and_domain_roots():
+            assert issubclass(CpfValidatorInputTypeError, CpfValidatorTypeError)
+            assert issubclass(
+                CpfValidatorInputTypeError, br_utils_commons.CpfUtilsTypeError
+            )
+
+    def describe_exceptions_module():
+        def it_reexports_the_same_classes():
+            from cpf_val import exceptions as exceptions_module
+
+            assert exceptions_module.CpfValidatorTypeError is CpfValidatorTypeError
+            assert exceptions_module.CpfValidatorException is CpfValidatorException
+            assert (
+                exceptions_module.CpfValidatorInputTypeError
+                is CpfValidatorInputTypeError
+            )

@@ -196,7 +196,7 @@ See [`cpf-fmt`](./../cpf-fmt/README.md), [`cpf-gen`](./../cpf-gen/README.md), an
 
 ### Errors & Exceptions
 
-`CpfUtils` does not define its own exception types; it propagates errors from the bundled packages:
+`CpfUtils` does not define its own exception types; it propagates errors from the bundled packages. Those classes are defined in [`br-utils-commons`](https://pypi.org/project/br-utils-commons/): `*TypeError` classes extend `CpfUtilsTypeError` / `BrUtilsTypeError` and `*Exception` classes extend `CpfUtilsException` / `BrUtilsException`, so one `except` catches CPF errors across formatter, generator, and validator.
 
 - **Formatting**: `CpfFormatterInputTypeError`, `CpfFormatterOptionsTypeError`, `CpfFormatterOptionsHiddenRangeInvalidException`, `CpfFormatterOptionsForbiddenKeyCharacterException`, and related classes.
 - **Generation**: `CpfGeneratorOptionsTypeError`, `CpfGeneratorOptionPrefixInvalidException`, and related classes.

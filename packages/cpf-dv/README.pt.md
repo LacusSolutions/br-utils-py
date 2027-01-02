@@ -71,11 +71,11 @@ CpfCheckDigits(["054496519"])
 
 ### Erros e exceções
 
-Este pacote usa a distinção **TypeError vs Exception**: *erros de tipo* indicam uso incorreto da API (ex.: tipo errado); *exceções* indicam dados inválidos ou inelegíveis (ex.: tamanho ou regras de negócio). Você pode capturar classes específicas ou as classes base.
+Este pacote usa a distinção **TypeError vs Exception**: *erros de tipo* indicam uso incorreto da API (ex.: tipo errado); *exceções* indicam dados inválidos ou inelegíveis (ex.: tamanho ou regras de negócio). Você pode capturar classes específicas ou as classes base. As classes são definidas em [`br-utils-commons`](https://pypi.org/project/br-utils-commons/): `CpfCheckDigitsTypeError` estende `CpfUtilsTypeError` (raiz compartilhada `BrUtilsTypeError`) e `CpfCheckDigitsException` estende `CpfUtilsException` (raiz compartilhada `BrUtilsException`).
 
-- **CpfCheckDigitsTypeError** — classe base para erros de tipo; estende o `TypeError` do Python
+- **CpfCheckDigitsTypeError** — classe base para erros de tipo; estende `CpfUtilsTypeError` (raiz compartilhada `BrUtilsTypeError`)
 - **CpfCheckDigitsInputTypeError** — entrada não é `str` nem `list[str]` (ou a lista contém elemento que não é string)
-- **CpfCheckDigitsException** — classe base para exceções de dados/fluxo; estende `Exception`
+- **CpfCheckDigitsException** — classe base para exceções de dados/fluxo; estende `CpfUtilsException` (raiz compartilhada `BrUtilsException`)
 - **CpfCheckDigitsInputLengthException** — tamanho após sanitização não é 9–11
 - **CpfCheckDigitsInputInvalidException** — os 9 primeiros dígitos são idênticos (padrão de repetição)
 

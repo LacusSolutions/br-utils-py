@@ -488,7 +488,7 @@ cnpj_val('98.765.432/0001-98')   # True
 
 ### Errors & Exceptions
 
-`BrUtils` does not define its own exception types; it propagates errors from the bundled packages:
+`BrUtils` does not define its own exception types; it propagates errors from the bundled packages. Those classes are defined in [`br-utils-commons`](https://pypi.org/project/br-utils-commons/): catch CNPJ or CPF exceptions together with the shared `BrUtilsException` root, or type errors together with `BrUtilsTypeError`:
 
 - **CPF formatting**: `CpfFormatterInputTypeError`, `CpfFormatterOptionsTypeError`, `CpfFormatterOptionsHiddenRangeInvalidException`, `CpfFormatterOptionsForbiddenKeyCharacterException`, and related classes.
 - **CPF generation**: `CpfGeneratorOptionsTypeError`, `CpfGeneratorOptionPrefixInvalidException`, and related classes.
